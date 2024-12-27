@@ -9,7 +9,7 @@ REST API ha sido implementado en el back-end. Semantic UI React es usado en el U
 ![MongoDB Version](https://img.shields.io/badge/mongodb-v7+-yellowgreen.svg)
 ![Mongoose Version](https://img.shields.io/badge/mongoose-v7+-red.svg)
 
-Demo: [https://cementeriosayausi.herokuapp.com/](https://cementeriosayausi.herokuapp.com/)
+App: [https://cementeriosayausi.herokuapp.com/](https://cementeriosayausi.herokuapp.com/)
 
 ![MERN CRUD Screenshot](screenshot.png)
 
