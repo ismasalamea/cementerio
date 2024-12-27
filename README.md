@@ -1,25 +1,25 @@
-# MERN CRUD
+# CEMENTERIO DE SAYAUSI 
 
-A simple records system using MongoDB, Express.js, React.js, and Node.js with real-time Create, Read, Update, and Delete operations using Socket.io.
+Sistema de registros usando MongoDB, Express.js, React.js, y Node.js con Create, Read, Update, and Delete operaciones usando Socket.io.
 
-REST API was implemented on the back-end. Semantic UI React was used for the UI in the front-end.
+REST API ha sido implementado en el back-end. Semantic UI React es usado en el UI en el front-end.
 
 ![Node Version](https://img.shields.io/badge/node-v20+-green.svg)
 ![NPM Version](https://img.shields.io/badge/npm-v9+-blue.svg)
 ![MongoDB Version](https://img.shields.io/badge/mongodb-v7+-yellowgreen.svg)
 ![Mongoose Version](https://img.shields.io/badge/mongoose-v7+-red.svg)
 
-Demo: [https://mern-crud-mpfr.onrender.com](https://mern-crud-mpfr.onrender.com)
+Demo: [https://cementeriosayausi.herokuapp.com/](https://cementeriosayausi.herokuapp.com/)
 
 ![MERN CRUD Screenshot](screenshot.png)
 
-## Support
+## Soporte
 [![Follow on GitHub](https://img.shields.io/github/followers/cefjoeii.svg?style=social&label=Follow)](https://github.com/cefjoeii)
 [![GitHub Stars](https://img.shields.io/github/stars/cefjoeii/mern-crud.svg?style=social&label=Star)](https://github.com/cefjoeii/mern-crud)
 [![GitHub Forks](https://img.shields.io/github/forks/cefjoeii/mern-crud.svg?style=social&label=Fork)](https://github.com/cefjoeii/mern-crud/fork)
 [![GitHub Watchers](https://img.shields.io/github/watchers/cefjoeii/mern-crud.svg?style=social&label=Watch)](https://github.com/cefjoeii/mern-crud)
 
-## Instructions
+## Instrucciones
 
 Fork, then download or clone the repo.
 ```bash

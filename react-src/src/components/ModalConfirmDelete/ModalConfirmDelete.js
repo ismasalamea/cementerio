@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Button, Modal } from 'semantic-ui-react';
+import { Button, Modal, Icon } from 'semantic-ui-react';
 import axios from 'axios';
 
 class ModalConfirmDelete extends Component {
@@ -31,7 +31,6 @@ class ModalConfirmDelete extends Component {
     .then((response) => {
       this.handleClose();
       this.props.onUserDeleted(response.data.result);
-      this.props.socket.emit('delete', response.data.result);
     })
     .catch((err) => {
       this.handleClose();
@@ -42,19 +41,23 @@ class ModalConfirmDelete extends Component {
   render() {
     return (
       <Modal
-        trigger={<Button onClick={this.handleOpen} color={this.props.buttonColor}>{this.props.buttonTriggerTitle}</Button>}
+        trigger={<Button onClick={this.handleOpen} color={this.props.buttonColor} size='mini' icon>
+          <Icon name={this.props.iconName} />
+          {this.props.buttonTriggerTitle}
+          </Button>}
         open={this.state.modalOpen}
         onClose={this.handleClose}
         dimmer='inverted'
         size='tiny'
+        circular
       >
         <Modal.Header>{this.props.headerTitle}</Modal.Header>
         <Modal.Content>
-          <p>Are you sure you want to delete <strong>{this.props.user.name}</strong>?</p>
+          <p>Esta seguro de eliminar <strong>{this.props.user.nombre + " " + this.props.user.apellido} </strong>?</p>
         </Modal.Content>
         <Modal.Actions>
-          <Button onClick={this.handleSubmit} data-userID={this.props.user._id} color='red'>Yes</Button>
-          <Button onClick={this.handleClose} color='black'>No</Button>
+          <Button onClick={this.handleSubmit} data-userID={this.props.user._id} color='red'>Si</Button>
+          <Button onClick={this.handleClose} color='red'>No</Button>
           </Modal.Actions>
       </Modal>
     );

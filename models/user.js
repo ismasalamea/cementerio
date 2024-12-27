@@ -1,59 +1,67 @@
 const mongoose = require('mongoose');
-const unique = require('mongoose-unique-validator');
-const validate = require('mongoose-validator');
-
-const nameValidator = [
-  validate({
-    validator: 'isLength',
-    arguments: [0, 40],
-    message: 'Name must not exceed {ARGS[1]} characters.'
-  })
-];
-
-const emailValidator = [
-  validate({
-    validator: 'isLength',
-    arguments: [0, 40],
-    message: 'Email must not exceed {ARGS[1]} characters.'
-  }),
-  validate({
-    validator: 'isEmail',
-    message: 'Email must be valid.'
-  })
-];
-
-const ageValidator = [
-  // TODO: Make some validations here...
-];
-
-const genderValidator = [
-  // TODO: Make some validations here...
-];
 
 // Define the database model
 const UserSchema = new mongoose.Schema({
-  name: {
+  boveda: {
     type: String,
-    required: [true, 'Name is required.'],
-    validate: nameValidator
+    required: [true, 'Boveda es requerido.']
   },
-  email: {
+  tipo: {
     type: String,
-    required: [true, 'Email is required.'],
-    unique: true,
-    validate: emailValidator
+    required: [true, 'Tipo es requerido.']
   },
-  age: {
+  forma: {
+    type: String,
+    required: [true, 'Forma es requerido.']
+  },  
+  cedula:{
+    type: String,
+    required: [true, 'Cedula es obligatorio.'],
+  },
+  nombre: {
+    type: String,
+    required: [true, 'Nombre es requerido.'],
+  },
+  apellido: {
+    type: String,
+    required: [true, 'Apellido es requerido.'],
+  },
+  fecha: {
+    type: Date,
+    required: [true, 'Fecha es requerido.']
+  },
+  responsable: {
+    type: String,
+    required: [true, 'Responsable es requerido.'],
+  },
+  direccion: {
+    type: String,
+    required: [true, 'Direccion es requerido.'],
+  },
+  correo: {
+    type: String,
+    required: [true, 'Correo es requerido.'],
+  },
+  telefono: {
+    type: String,
+    required: [true, 'Telefono es requerido.'],
+  },
+  estado: {
+    type: Boolean,
+    default:true,
+    required:[true, 'Estado es requerido.'],
+  },
+  valor: {
     type: Number,
-    validate: ageValidator
+    required: [true, 'Valor adeudado es requerido.'],
+    default: 0
   },
-  gender: {
-    type: String,
-    validate: genderValidator
+  observacion: {
+    type: String
+  },
+  certificado: {
+    type: String
   }
 });
-
-// Use the unique validator plugin
-UserSchema.plugin(unique, { message: 'That {PATH} is already taken.' });
 
 const User = module.exports = mongoose.model('user', UserSchema);

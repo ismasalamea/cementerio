@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const rateLimit = require('express-rate-limit');
 const mongoose = require('mongoose');
-const stringCapitalizeName = require('string-capitalize-name');
 
 const User = require('../models/user');
 
@@ -24,7 +23,7 @@ router.get('/:id', (req, res) => {
       res.json(result);
     })
     .catch((err) => {
-      res.status(404).json({ success: false, msg: `No such user.` });
+      res.status(404).json({ success: false, msg: `Usuario no encontrado` });
     });
 });
 
@@ -35,59 +34,119 @@ router.get('/', (req, res) => {
       res.json(result);
     })
     .catch((err) => {
-      res.status(500).json({ success: false, msg: `Something went wrong. ${err}` });
+      res.status(500).json({ success: false, msg: `Algo salio mal. ${err}` });
     });
 });
+
 
 // CREATE
 router.post('/', postLimiter, (req, res) => {
 
-  // Validate the age
-  let age = sanitizeAge(req.body.age);
-  if (age < 5 && age != '') return res.status(403).json({ success: false, msg: `You're too young for this.` });
-  else if (age > 130 && age != '') return res.status(403).json({ success: false, msg: `You're too old for this.` });
-
   let newUser = new User({
-    name: sanitizeName(req.body.name),
-    email: sanitizeEmail(req.body.email),
-    age: sanitizeAge(req.body.age),
-    gender: sanitizeGender(req.body.gender)
+    boveda:         req.body.boveda,
+    tipo:           req.body.tipo,
+    forma:          req.body.forma,
+    nombre:         req.body.nombre,
+    apellido:       req.body.apellido,
+    fecha:          req.body.fecha,
+    cedula:         req.body.cedula,
+    responsable:    req.body.responsable,
+    direccion:      req.body.direccion,
+    correo:         req.body.correo,
+    telefono:       req.body.telefono,
+    estado:         req.body.estado,
+    valor:          req.body.valor,
+    observacion:    req.body.observacion,
+    certificado:    req.body.certificado
   });
 
   newUser.save()
     .then((result) => {
       res.json({
         success: true,
-        msg: `Successfully added!`,
+        msg: `Registro Agregado!`,
         result: {
-          _id: result._id,
-          name: result.name,
-          email: result.email,
-          age: result.age,
-          gender: result.gender
+          _id:          result._id,
+          boveda:       result.boveda,
+          tipo:         result.tipo,
+          forma:        result.forma,
+          nombre:       result.nombre,
+          apellido:     result.apellido,
+          fecha:        result.fecha,
+          cedula:       result.cedula,
+          responsable:  result.responsable,
+          direccion:    result.direccion,     
+          correo:       result.correo,     
+          telefono:     result.telefono,     
+          estado:       result.estado,
+          valor:        result.valor,
+          observacion:  result.observacion,
+          certificado:  result.certificado
         }
       });
     })
     .catch((err) => {
+      console.log(err);
       if (err.errors) {
-        if (err.errors.name) {
-          res.status(400).json({ success: false, msg: err.errors.name.message });
+        if (err.errors.boveda) {
+          res.status(400).json({ success: false, msg: err.errors.boveda.message });
           return;
         }
-        if (err.errors.email) {
-          res.status(400).json({ success: false, msg: err.errors.email.message });
+        if (err.errors.tipo) {
+          res.status(400).json({ success: false, msg: err.errors.tipo.message });
           return;
         }
-        if (err.errors.age) {
-          res.status(400).json({ success: false, msg: err.errors.age.message });
+        if (err.errors.forma) {
+          res.status(400).json({ success: false, msg: err.errors.forma.message });
           return;
         }
-        if (err.errors.gender) {
-          res.status(400).json({ success: false, msg: err.errors.gender.message });
+        if (err.errors.nombre) {
+          res.status(400).json({ success: false, msg: err.errors.nombre.message });
           return;
         }
+        if (err.errors.apellido) {
+          res.status(400).json({ success: false, msg: err.errors.apellido.message });
+          return;
+        }
+        if (err.errors.fecha) {
+          res.status(400).json({ success: false, msg: err.errors.fecha.message });
+          return;
+        }
+        if (err.errors.cedula) {
+          res.status(400).json({ success: false, msg: err.errors.cedula.message });
+          return;
+        }
+        if (err.errors.responsable) {
+          res.status(400).json({ success: false, msg: err.errors.responsable.message });
+          return;
+        }
+        if (err.errors.direccion) {
+          res.status(400).json({ success: false, msg: err.errors.direccion.message });
+          return;
+        }
+        if (err.errors.correo) {
+          res.status(400).json({ success: false, msg: err.errors.correo.message });
+          return;
+        }
+        if (err.errors.telefono) {
+          res.status(400).json({ success: false, msg: err.errors.telefono.message });
+          return;
+        }
+        if (err.errors.estado) {
+          res.status(400).json({ success: false, msg: err.errors.estado.message });
+          return;
+        }
+        if (err.errors.valor) {
+          res.status(400).json({ success: false, msg: err.errors.valor.message });
+          return;
+        }
+        if (err.errors.certificado) {
+          res.status(400).json({ success: false, msg: err.errors.certificado.message });
+          return;
+        }
+
         // Show failed if all else fails for some reasons
-        res.status(500).json({ success: false, msg: `Something went wrong. ${err}` });
+        res.status(500).json({ success: false, msg: `Algo esta mal ${err}` });
       }
     });
 });
@@ -95,16 +154,23 @@ router.post('/', postLimiter, (req, res) => {
 // UPDATE
 router.put('/:id', (req, res) => {
 
-  // Validate the age
-  let age = sanitizeAge(req.body.age);
-  if (age < 5 && age != '') return res.status(403).json({ success: false, msg: `You're too young for this.` });
-  else if (age > 130 && age != '') return res.status(403).json({ success: false, msg: `You're too old for this.` });
 
   let updatedUser = {
-    name: sanitizeName(req.body.name),
-    email: sanitizeEmail(req.body.email),
-    age: sanitizeAge(req.body.age),
-    gender: sanitizeGender(req.body.gender)
+    boveda:         req.body.boveda,
+    tipo:           req.body.tipo,
+    forma:          req.body.forma,
+    nombre:         req.body.nombre,
+    apellido:       req.body.apellido,
+    fecha:          req.body.fecha,
+    cedula:         req.body.cedula,
+    responsable:    req.body.responsable,
+    direccion:      req.body.direccion,
+    correo:         req.body.correo,
+    telefono:       req.body.telefono,
+    estado:         req.body.estado,
+    valor:          req.body.valor,
+    observacion:    req.body.observacion,
+    certificado:    req.body.certificado
   };
 
   User.findOneAndUpdate({ _id: req.params.id }, updatedUser, { runValidators: true, context: 'query' })
@@ -113,41 +179,94 @@ router.put('/:id', (req, res) => {
         .then((newResult) => {
           res.json({
             success: true,
-            msg: `Successfully updated!`,
-            result: {
+            msg: `Registro Actualizado!`,
+            result: 
+            {
               _id: newResult._id,
-              name: newResult.name,
-              email: newResult.email,
-              age: newResult.age,
-              gender: newResult.gender
+              boveda:         newResult.boveda,
+              tipo:           newResult.tipo,
+              forma:          newResult.forma,
+              nombre:         newResult.nombre,
+              apellido:       newResult.apellido,
+              fecha:          newResult.fecha,
+              cedula:         newResult.cedula,
+              responsable:    newResult.responsable,
+              direccion:      newResult.direccion,        
+              correo:         newResult.correo,        
+              telefono:       newResult.telefono,        
+              estado:         newResult.estado,
+              valor:          newResult.valor,
+              observacion:    newResult.observacion,
+              certificado:    newResult.certificado
             }
           });
         })
         .catch((err) => {
-          res.status(500).json({ success: false, msg: `Something went wrong. ${err}` });
+          res.status(500).json({ success: false, msg: `Algo saliooooo mal!. ${err}` });
           return;
         });
     })
     .catch((err) => {
       if (err.errors) {
-        if (err.errors.name) {
-          res.status(400).json({ success: false, msg: err.errors.name.message });
+        if (err.errors.boveda) {
+          res.status(400).json({ success: false, msg: err.errors.boveda.message });
           return;
         }
-        if (err.errors.email) {
-          res.status(400).json({ success: false, msg: err.errors.email.message });
+        if (err.errors.tipo) {
+          res.status(400).json({ success: false, msg: err.errors.tipo.message });
           return;
         }
-        if (err.errors.age) {
-          res.status(400).json({ success: false, msg: err.errors.age.message });
+        if (err.errors.forma) {
+          res.status(400).json({ success: false, msg: err.errors.forma.message });
           return;
         }
-        if (err.errors.gender) {
-          res.status(400).json({ success: false, msg: err.errors.gender.message });
+        if (err.errors.nombre) {
+          res.status(400).json({ success: false, msg: err.errors.nombre.message });
           return;
         }
+        if (err.errors.apellido) {
+          res.status(400).json({ success: false, msg: err.errors.apellido.message });
+          return;
+        }
+        if (err.errors.fecha) {
+          res.status(400).json({ success: false, msg: err.errors.fecha.message });
+          return;
+        }
+        if (err.errors.cedula) {
+          res.status(400).json({ success: false, msg: err.errors.cedula.message });
+          return;
+        }
+        if (err.errors.responsable) {
+          res.status(400).json({ success: false, msg: err.errors.edad.message });
+          return;
+        }
+        if (err.errors.direccion) {
+          res.status(400).json({ success: false, msg: err.errors.direccion.message });
+          return;
+        }
+        if (err.errors.correo) {
+          res.status(400).json({ success: false, msg: err.errors.correo.message });
+          return;
+        }
+        if (err.errors.telefono) {
+          res.status(400).json({ success: false, msg: err.errors.telefono.message });
+          return;
+        }
+        if (err.errors.estado) {
+          res.status(400).json({ success: false, msg: err.errors.estado.message });
+          return;
+        }
+        if (err.errors.valor) {
+          res.status(400).json({ success: false, msg: err.errors.valor.message });
+          return;
+        }
+        if (err.errors.certificado) {
+          res.status(400).json({ success: false, msg: err.errors.certificado.message });
+          return;
+        }
+
         // Show failed if all else fails for some reasons
-        res.status(500).json({ success: false, msg: `Something went wrong. ${err}` });
+        res.status(500).json({ success: false, msg: `Algo salios mal. ${err}` });
       }
     });
 });
@@ -159,36 +278,30 @@ router.delete('/:id', (req, res) => {
     .then((result) => {
       res.json({
         success: true,
-        msg: `It has been deleted.`,
+        msg: `Registro eliminado.`,
         result: {
-          _id: result._id,
-          name: result.name,
-          email: result.email,
-          age: result.age,
-          gender: result.gender
+          _id:          result._id,
+          boveda:       result.boveda,
+          tipo:         result.tipo,
+          forma:        result.forma,
+          nombre:       result.nombre,
+          apellido:     result.apellido,
+          fecha:        result.fecha,
+          cedula:       result.cedula,
+          responsable:  result.responsable,
+          direccion:    result.direccion,
+          correo:       result.correo,
+          telefono:     result.telefono,
+          estado:       result.estado,
+          valor:        result.valor,
+          observacion:  result.observacion,
+          certificado:  result.certificado
         }
       });
     })
     .catch((err) => {
-      res.status(404).json({ success: false, msg: 'Nothing to delete.' });
+      res.status(404).json({ success: false, msg: 'Nada para eliminar.' });
     });
 });
 
 module.exports = router;
-
-// Minor sanitizing to be invoked before reaching the database
-sanitizeName = (name) => {
-  return stringCapitalizeName(name);
-}
-sanitizeEmail = (email) => {
-  return email.toLowerCase();
-}
-sanitizeAge = (age) => {
-  // Return empty if age is non-numeric
-  if (isNaN(age) && age != '') return '';
-  return (age === '') ? age : parseInt(age);
-}
-sanitizeGender = (gender) => {
-  // Return empty if it's neither of the two
-  return (gender === 'm' || gender === 'f') ? gender : '';
-}

@@ -1,57 +1,19 @@
-.App-header {
-  background-color: #222;
-  color: #ccc;
-  margin-bottom: 25px;
-  padding: 20px 20px 15px;
-  text-align: center;
-}
-
-.App-logo {
-  /* animation: App-logo-spin infinite 20s linear; */
-  height: 85px;
+.App {
+  background-color: rgb(104, 48, 48);
+  padding: 2px; 
 }
 
 .App-intro {
-  margin-top: 15px;
+  color: rgb(255, 255, 255);
+  font-size: large;
+  font-weight: bold;
+  padding: 0px ;
+  text-align: center;
+  
 }
 
-/* @keyframes App-logo-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-} */
-
-#online {
-  margin-left: 10px;
-}
-
-.shirts {
-  opacity: 1;
-}
-
-.shirts:hover {
-  opacity: .75;
-}
-
-a.shirts {
-  color: #ccc;
-  font-size: 13px;
-}
-
-.shirts img {
-  height: 40px;
-  animation: pulse 1s infinite;
-}
-
-@keyframes pulse {
-	0% {
-		transform: scale(0.85);
-	}
-
-	75% {
-		transform: scale(1);
-	}
-
-	100% {
-		transform: scale(0.85);
-	}
+.App-subintro {
+  color: rgba(194, 194, 35, 0.973);
+  font-size:small;
+  text-align: center;
 }
