@@ -1,6 +1,6 @@
 import React, { Component } from "react";
 import { Input, Grid, Button, Icon } from "semantic-ui-react";
-//import ExportExcel from "react-export-excel"
+//import ReactExport from "react-data-export"
 import CustomTable from "./CustomTable"
 import Styles from "./style.module.css";
 import ModalUser from '../ModalUser/ModalUser';
