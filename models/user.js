@@ -61,7 +61,10 @@ const UserSchema = new mongoose.Schema({
   },
   certificado: {
     type: String
-  }
+  },
+  causamuerte: {
+    type: String
+  },
 });
 
 const User = module.exports = mongoose.model('user', UserSchema);

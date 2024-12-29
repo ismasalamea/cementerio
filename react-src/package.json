@@ -10,7 +10,11 @@
     "ajv": "^8.17.1",
     "ajv-keywords": "^5.1.0",
     "axios": "^1.7.4",
+    "crypto-browserify": "^3.12.1",
+    "fs": "^0.0.2",
+    "jszip": "^3.10.1",
     "react": "^18.2.0",
+    "react-data-export": "^0.6.0",
     "react-dom": "^18.2.0",
     "react-dropzone": "^14.3.5",
     "react-scripts": "^5.0.1",
@@ -18,7 +22,8 @@
     "semantic-ui-react": "^2.1.4",
     "socket.io-client": "^4.7.2",
     "superagent": "^10.1.1",
-    "web-vitals": "^3.4.0"
+    "web-vitals": "^3.4.0",
+    "xlsx": "^0.18.5"
   },
   "scripts": {
     "start": "REACT_APP_API_URL=http://127.0.0.1:3000 PORT=4200 react-scripts start",

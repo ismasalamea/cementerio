@@ -3,6 +3,6 @@
 
 module.exports = {
   //db: 'mongodb+srv://userdb:userdb@clustercementerio.vpk9z.mongodb.net/userdb'
-  db: process.env.DB,
+  db: 'mongodb+srv://userdb:userdb@clustercementerio.vpk9z.mongodb.net/userdb',
   react_app_url: "http://localhost:4200"
 };

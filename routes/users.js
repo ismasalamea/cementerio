@@ -57,7 +57,8 @@ router.post('/', postLimiter, (req, res) => {
     estado:         req.body.estado,
     valor:          req.body.valor,
     observacion:    req.body.observacion,
-    certificado:    req.body.certificado
+    certificado:    req.body.certificado,
+    causamuerte:    req.body.causamuerte
   });
 
   newUser.save()
@@ -81,7 +82,8 @@ router.post('/', postLimiter, (req, res) => {
           estado:       result.estado,
           valor:        result.valor,
           observacion:  result.observacion,
-          certificado:  result.certificado
+          certificado:  result.certificado,
+          causamuerte:  result.causamuerte
         }
       });
     })
@@ -170,7 +172,8 @@ router.put('/:id', (req, res) => {
     estado:         req.body.estado,
     valor:          req.body.valor,
     observacion:    req.body.observacion,
-    certificado:    req.body.certificado
+    certificado:    req.body.certificado,
+    causamuerte:    req.body.causamuerte
   };
 
   User.findOneAndUpdate({ _id: req.params.id }, updatedUser, { runValidators: true, context: 'query' })
@@ -197,7 +200,8 @@ router.put('/:id', (req, res) => {
               estado:         newResult.estado,
               valor:          newResult.valor,
               observacion:    newResult.observacion,
-              certificado:    newResult.certificado
+              certificado:    newResult.certificado,
+              causamuerte:    newResult.causamuerte
             }
           });
         })
@@ -295,7 +299,8 @@ router.delete('/:id', (req, res) => {
           estado:       result.estado,
           valor:        result.valor,
           observacion:  result.observacion,
-          certificado:  result.certificado
+          certificado:  result.certificado,
+          causamuerte:  result.causamuerte
         }
       });
     })

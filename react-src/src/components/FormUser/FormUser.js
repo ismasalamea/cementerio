@@ -158,7 +158,8 @@ class FormUser extends Component {
       estado: this.state.estado,
       valor: this.state.valor,
       observacion: this.state.observacion,
-      certificado: this.state.certificado
+      certificado: this.state.certificado,
+      causamuerte: this.state.causamuerte
     }
 
     // Acknowledge that if the user id is provided, we're updating via PUT
@@ -193,8 +194,8 @@ class FormUser extends Component {
             estado: '',
             valor:'',
             observacion:'',
-            certificado: ''
-          });
+            certificado: '',
+            causamuerte: ''          });
           this.props.onUserAdded(response.data.result);
         }
         else {
@@ -291,6 +292,16 @@ class FormUser extends Component {
             maxLength='40'
             required
             value={this.state.apellido}
+            onChange={this.handleInputChange}
+          />
+          <Form.Input
+            label='Causa de muerte'
+            type='text'
+            placeholder='Causa de Muerte'
+            name='causamuerte'
+            maxLength='50'
+            required
+            value={this.state.causamuerte}
             onChange={this.handleInputChange}
           />
 </Form.Group>

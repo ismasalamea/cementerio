@@ -1,15 +1,15 @@
 import React, { Component } from "react";
-import { Input, Grid, Button, Icon } from "semantic-ui-react";
 //import ReactExport from "react-data-export"
+import { Input, Grid, Button, Icon } from "semantic-ui-react";
 import CustomTable from "./CustomTable"
 import Styles from "./style.module.css";
 import ModalUser from '../ModalUser/ModalUser';
 import ModalTotal from "../ModalTotal/ModalTotal";
-
-//const ExcelFile = ExportExcel.ExcelFile;
-//const ExcelSheet = ExportExcel.ExcelSheet;
-//const ExcelColumn = ExportExcel.ExcelColumn;
-
+{/*
+const ExcelFile = ReactExport.ExcelFile;
+const ExcelSheet = ReactExport.ExcelSheet;
+const ExcelColumn = ReactExport.ExcelColumn;
+*/}
 export default class Tablita extends Component {
 	state = {
 		search: "",
@@ -63,6 +63,7 @@ export default class Tablita extends Component {
 					<ExcelColumn label="Nombre" value="nombre"></ExcelColumn>										
 					<ExcelColumn label="Apellido" value="apellido"></ExcelColumn>										
 					<ExcelColumn label="FechaDefuncion" value="fecha"></ExcelColumn>										
+					<ExcelColumn label="CausadeMuerte" value="causamuerte"></ExcelColumn>
 					<ExcelColumn label="Cedula" value="cedula"></ExcelColumn>										
 					<ExcelColumn label="Responsable" value="responsable"></ExcelColumn>										
 					<ExcelColumn label="Direccion" value="direccion"></ExcelColumn>										
@@ -72,7 +73,7 @@ export default class Tablita extends Component {
 					<ExcelColumn label="ValorPendiente" value="valor"></ExcelColumn>										
 					<ExcelColumn label="Observacion" value="observacion"></ExcelColumn>										
 				</ExcelSheet>
-			</ExcelFile>  */}
+			</ExcelFile> */  }  
 			</Grid.Column>
 			<Grid.Column > 
 			<ModalTotal
