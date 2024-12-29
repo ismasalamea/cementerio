@@ -6,7 +6,7 @@ import Styles from "./style.module.css";
 import ModalUser from '../ModalUser/ModalUser';
 import ModalTotal from "../ModalTotal/ModalTotal";
 
-export default class Tablita extends Component {
+export default class Framework extends Component {
 	state = {
 		search: "",
 	};
@@ -34,11 +34,11 @@ export default class Tablita extends Component {
 		});
 		return (
 			<div className={Styles.container}>
-			<Grid columns={4} >
+			<Grid columns={"equal"}>
             <Grid.Column >
           	<ModalUser
-            	headerTitle='Añadir Unidad de Sepultura'
-            	buttonTriggerTitle=' Añadir Unidad de Sepultura'
+            	headerTitle='Añadir Unidad'
+            	buttonTriggerTitle=' Añadir Unidad'
             	buttonSubmitTitle='Guardar'
             	buttonColor='brown'
             	onUserAdded={this.props.onUserAdded}
@@ -48,32 +48,30 @@ export default class Tablita extends Component {
 			</Grid.Column> 
 			<Grid.Column >
 			<ExcelExport data={this.props.data} fileName="cementerio_sayausi" />
-
 			</Grid.Column>
-			<Grid.Column > 
+			<Grid.Column >
 			<ModalTotal
 				headerTitle='Totales'
-				buttonTriggerTitle=' Totales Registrados'
+				buttonTriggerTitle=' Totales'
             	buttonColor='orange'
-				data={this.props.data}
-				>	
-				
+				data={this.props.data}>	
 			</ModalTotal>
             </Grid.Column>
             <Grid.Column >	
 			<Input  
-				fluid
-				label='Buscar: '
-				placeholder={"Escriba ..."}
+				size='massive'
+				name={"search"}
+				placeholder={"Buscar ..."}
 				onChange={this.handleInputs}
 				value={search}
-				name={"search"}
-				size='large'
-				icon="search"
-				style={{ heigth: "50px" }}
 			></Input>
             </Grid.Column>
             </Grid>
+
+
+
+
+
 			<CustomTable
 				data={this.props.data}
 				headers={["Codigo", "Tipo", "Propiedad",  "Nombre", "Apellido", "Responsable", "Fecha", "Valor","Estado", "Acciones"]}
@@ -83,8 +81,7 @@ export default class Tablita extends Component {
 				footerPages={5} //Optional
 				onUserUpdated={this.props.onUserUpdated}
 				onUserDeleted={this.props.onUserDeleted}
-				server={this.props.server}
-			/>
+				server={this.props.server} />
 			</div>
 		);
 	}

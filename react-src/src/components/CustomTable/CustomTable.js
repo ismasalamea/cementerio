@@ -149,7 +149,7 @@ class CustomTable extends PureComponent {
 				{(data || []).map((item, index) => (
 					<Table.Row >
 						{(labels || []).map((label, index) => (
-							<Table.Cell   >
+							<Table.Cell >
 								<div className={Styles.cell}>									
 									{label === "fecha" ? item[label].split("T")[0] : item[label] || 0}
 								</div>

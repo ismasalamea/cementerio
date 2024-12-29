@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import { Container } from 'semantic-ui-react';
 import axios from 'axios';
 import './App.css';
-import Tablita from '../CustomTable/Tablita';
+import Framework from '../CustomTable/Framework';
 
 class App extends Component {
   constructor(
@@ -76,7 +76,7 @@ class App extends Component {
         </div>
 
         <Container>
-          <Tablita 
+          <Framework
             data={this.state.users}
             onUserAdded={this.handleUserAdded}
             onUserUpdated={this.handleUserUpdated}

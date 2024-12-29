@@ -8,7 +8,7 @@ class ModalUser extends Component {
   render() {
     return (
       <Modal  trigger={ 
-      <Button color={this.props.buttonColor} size={this.props.buttonSize} icon > 
+      <Button color={this.props.buttonColor} icon > 
       <Icon name={this.props.iconName} />
           {this.props.buttonTriggerTitle}
       </Button>}
