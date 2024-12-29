@@ -1,15 +1,11 @@
 import React, { Component } from "react";
-//import ReactExport from "react-data-export"
-import { Input, Grid, Button, Icon } from "semantic-ui-react";
+import ExcelExport from "../DownloadXLS/ExcelExport";
+import { Input, Grid } from "semantic-ui-react";
 import CustomTable from "./CustomTable"
 import Styles from "./style.module.css";
 import ModalUser from '../ModalUser/ModalUser';
 import ModalTotal from "../ModalTotal/ModalTotal";
-{/*
-const ExcelFile = ReactExport.ExcelFile;
-const ExcelSheet = ReactExport.ExcelSheet;
-const ExcelColumn = ReactExport.ExcelColumn;
-*/}
+
 export default class Tablita extends Component {
 	state = {
 		search: "",
@@ -21,9 +17,6 @@ export default class Tablita extends Component {
 			[name]: value,
 		});
 	};
-	
-
-	
 
 	render() {
 
@@ -54,26 +47,8 @@ export default class Tablita extends Component {
 			/>
 			</Grid.Column> 
 			<Grid.Column >
-{/*			<ExcelFile element={
-				<Button color='blue' icon ><Icon name='database' /> Exportar a Excel</Button>} filename="base_cementerio_sayausi">
-				<ExcelSheet data={tabla} name="Hoja1">
-					<ExcelColumn label="Espacio" value="boveda"></ExcelColumn>
-					<ExcelColumn label="Tipo" value="forma"></ExcelColumn>
-					<ExcelColumn label="Estado" value="tipo"></ExcelColumn>										
-					<ExcelColumn label="Nombre" value="nombre"></ExcelColumn>										
-					<ExcelColumn label="Apellido" value="apellido"></ExcelColumn>										
-					<ExcelColumn label="FechaDefuncion" value="fecha"></ExcelColumn>										
-					<ExcelColumn label="CausadeMuerte" value="causamuerte"></ExcelColumn>
-					<ExcelColumn label="Cedula" value="cedula"></ExcelColumn>										
-					<ExcelColumn label="Responsable" value="responsable"></ExcelColumn>										
-					<ExcelColumn label="Direccion" value="direccion"></ExcelColumn>										
-					<ExcelColumn label="Correo" value="correo"></ExcelColumn>										
-					<ExcelColumn label="Telefono" value="telefono"></ExcelColumn>										
-					<ExcelColumn label="Pagado" value="estado"></ExcelColumn>										
-					<ExcelColumn label="ValorPendiente" value="valor"></ExcelColumn>										
-					<ExcelColumn label="Observacion" value="observacion"></ExcelColumn>										
-				</ExcelSheet>
-			</ExcelFile> */  }  
+			<ExcelExport data={this.props.data} fileName="cementerio_sayausi" />
+
 			</Grid.Column>
 			<Grid.Column > 
 			<ModalTotal
