@@ -47,6 +47,7 @@ class FormUser extends Component {
       valor: '',
       observacion:'',
       certificado: '',
+      causamuerte: '',
       formClassName: '',
       formSuccessMessage: '',
       formErrorMessage: '',
@@ -80,7 +81,8 @@ class FormUser extends Component {
             estado: response.data.estado,
             valor: response.data.valor,
             observacion: response.data.observacion,
-            certificado: response.data.certificado
+            certificado: response.data.certificado,
+            causamuerte: response.data.causamuerte
           });
         })
         .catch((err) => {

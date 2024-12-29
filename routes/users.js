@@ -146,7 +146,10 @@ router.post('/', postLimiter, (req, res) => {
           res.status(400).json({ success: false, msg: err.errors.certificado.message });
           return;
         }
-
+        if (err.errors.causamuerte) {
+          res.status(400).json({ success: false, msg: err.errors.causamuerte.message });
+          return;
+        }
         // Show failed if all else fails for some reasons
         res.status(500).json({ success: false, msg: `Algo esta mal ${err}` });
       }
@@ -268,6 +271,11 @@ router.put('/:id', (req, res) => {
           res.status(400).json({ success: false, msg: err.errors.certificado.message });
           return;
         }
+        if (err.errors.causamuerte) {
+          res.status(400).json({ success: false, msg: err.errors.causamuerte.message });
+          return;
+        }
+
 
         // Show failed if all else fails for some reasons
         res.status(500).json({ success: false, msg: `Algo salios mal. ${err}` });

@@ -63,7 +63,8 @@ const UserSchema = new mongoose.Schema({
     type: String
   },
   causamuerte: {
-    type: String
+    type: String,
+    required: [true, 'Causa de muerte es requerido.']
   },
 });
 
