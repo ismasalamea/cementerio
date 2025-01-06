@@ -97,7 +97,7 @@ class CustomTable extends PureComponent {
 	renderHeaders = () => {
 		const { headers } = this.props;
 		return (
-			<Table.Header>
+			<Table.Header fullWidth>
 				<Table.Row>
 					{(headers || []).map((item, index) => (
 						<Table.HeaderCell key={index} onClick={() => this.handleSort(item)}>
@@ -145,7 +145,7 @@ class CustomTable extends PureComponent {
 		const data = this.getData();
 
 		return (
-			<Table.Body>
+			<Table.Body >
 				{(data || []).map((item, index) => (
 					<Table.Row >
 						{(labels || []).map((label, index) => (
@@ -264,7 +264,7 @@ class CustomTable extends PureComponent {
 
 	render() {
 		return (
-			<Table celled>
+			<Table celled className={Styles.tablas}>
 				{this.renderHeaders()}
 				{this.renderData()}
 				{this.renderFooter()}

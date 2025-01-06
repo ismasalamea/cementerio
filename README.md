@@ -85,7 +85,6 @@ Feel free to help out as I may have other work/life commitments. See [CONTRIBUTI
 - [x] Read
 - [x] Update
 - [x] Delete
-- [x] Real-time broadcast using Socket.io
 - [x] Deploy in Heroku
 - [x] Front-end validation (HTML)
 

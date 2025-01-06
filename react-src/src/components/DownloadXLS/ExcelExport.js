@@ -16,7 +16,7 @@ export default class ExcelExport extends Component  {
   };
   render() {
 		return (
-    <Button color='blue' icon onClick={this.exportToExcel}><Icon name='database' ></Icon> Exportar Excel</Button> 
+    <Button color='blue' icon onClick={this.exportToExcel}><Icon name='database' ></Icon> Exportar a Excel</Button> 
   )  
 }
 }

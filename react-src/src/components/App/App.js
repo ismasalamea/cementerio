@@ -25,13 +25,11 @@ class App extends Component {
 
   }
 
-  // Place socket.io code inside here
+  // Fetch data from the back-end
   componentDidMount() {
     this.fetchUsers();
 
   }
-
-  // Fetch data from the back-end
   fetchUsers() {
     axios.get(`${this.server}/api/users/`)
       .then((response) => {
@@ -74,7 +72,6 @@ class App extends Component {
           </p>
           <div className='App-subintro' >Usuario: {this.props.name}</div> 
         </div>
-
         <Container>
           <Framework
             data={this.state.users}
@@ -83,7 +80,7 @@ class App extends Component {
             onUserDeleted={this.handleUserDeleted}
             server={this.server}
           />
-        </Container>
+  </Container>
         <br />
       </div>
 

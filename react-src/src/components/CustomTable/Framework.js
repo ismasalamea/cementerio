@@ -37,8 +37,8 @@ export default class Framework extends Component {
 			<Grid columns={"equal"}>
             <Grid.Column >
           	<ModalUser
-            	headerTitle='Añadir Unidad'
-            	buttonTriggerTitle=' Añadir Unidad'
+            	headerTitle='Añadir Unidad de Sepultura'
+            	buttonTriggerTitle=' Añadir Unidad de Sepultura'
             	buttonSubmitTitle='Guardar'
             	buttonColor='brown'
             	onUserAdded={this.props.onUserAdded}
@@ -47,12 +47,12 @@ export default class Framework extends Component {
 			/>
 			</Grid.Column> 
 			<Grid.Column >
-			<ExcelExport data={this.props.data} fileName="cementerio_sayausi" />
+				<ExcelExport data={this.props.data} fileName="cementerio_sayausi" />
 			</Grid.Column>
 			<Grid.Column >
 			<ModalTotal
-				headerTitle='Totales'
-				buttonTriggerTitle=' Totales'
+				headerTitle='Totales Registrados'
+				buttonTriggerTitle=' Totales Registrados'
             	buttonColor='orange'
 				data={this.props.data}>	
 			</ModalTotal>
@@ -67,10 +67,6 @@ export default class Framework extends Component {
 			></Input>
             </Grid.Column>
             </Grid>
-
-
-
-
 
 			<CustomTable
 				data={this.props.data}

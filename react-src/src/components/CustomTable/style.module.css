@@ -1,8 +1,15 @@
+.tablas {
+	width: 100%;
+	background-color:aqua;
+	border-collapse: separate;
+	border-spacing: 0px 8px;
+	max-width: 1248px;
+}
+
 .header {
 	display: flex;
 	text-overflow: ellipsis !important;
 	white-space: nowrap !important;
-	
 }
 
 .icon {
@@ -12,7 +19,6 @@
 .cell {
 	text-overflow: ellipsis !important;
 	white-space: nowrap !important;
-	
 }
 
 .container{
