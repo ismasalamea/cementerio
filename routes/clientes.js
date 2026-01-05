@@ -3,7 +3,7 @@ const router = express.Router();
 const rateLimit = require('express-rate-limit');
 const mongoose = require('mongoose');
 
-const User = require('../models/user');
+const User = require('../models/clientes');
 
 // Attempt to limit spam post requests for inserting data
 const minutes = 5;
@@ -23,7 +23,7 @@ router.get('/:id', (req, res) => {
       res.json(result);
     })
     .catch((err) => {
-      res.status(404).json({ success: false, msg: `Usuario no encontrado` });
+      res.status(404).json({ success: false, msg: `Cliente no encontrado` });
     });
 });
 
@@ -42,7 +42,7 @@ router.get('/', (req, res) => {
 // CREATE
 router.post('/', postLimiter, (req, res) => {
 
-  let newUser = new User({
+  let newClientes = new Clientes({
     boveda:         req.body.boveda,
     tipo:           req.body.tipo,
     forma:          req.body.forma,
@@ -61,7 +61,7 @@ router.post('/', postLimiter, (req, res) => {
     causamuerte:    req.body.causamuerte
   });
 
-  newUser.save()
+  newClientes.save()
     .then((result) => {
       res.json({
         success: true,
@@ -160,7 +160,7 @@ router.post('/', postLimiter, (req, res) => {
 router.put('/:id', (req, res) => {
 
 
-  let updatedUser = {
+  let updatedCliente = {
     boveda:         req.body.boveda,
     tipo:           req.body.tipo,
     forma:          req.body.forma,

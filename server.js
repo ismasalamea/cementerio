@@ -46,7 +46,7 @@ app.use(bodyParser.json());
 //}
 //app.use(fileupload());
 // Initialize routes middleware
-app.use('/api/users', require('./routes/users'));
+app.use('/api/clientes', require('./routes/clientes'));
 app.use('/api/pagos', require('./routes/pagos'));
 
 // Use express's default error handling middleware
