@@ -41,7 +41,7 @@ export default class Framework extends Component {
             	buttonTriggerTitle=' Añadir Unidad de Sepultura'
             	buttonSubmitTitle='Guardar'
             	buttonColor='brown'
-            	onUserAdded={this.props.onUserAdded}
+            	onClienteAdded={this.props.onClienteAdded}
 				server={this.props.server}
 				iconName='user'
 			/>
@@ -75,8 +75,8 @@ export default class Framework extends Component {
 				pageRows={20} //Optional
 				searchQuery={search} //Optional
 				footerPages={5} //Optional
-				onUserUpdated={this.props.onUserUpdated}
-				onUserDeleted={this.props.onUserDeleted}
+				onClienteUpdated={this.props.onClienteUpdated}
+				onClienteDeleted={this.props.onClienteDeleted}
 				server={this.props.server} />
 			</div>
 		);

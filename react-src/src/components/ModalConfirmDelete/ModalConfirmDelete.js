@@ -21,16 +21,16 @@ class ModalConfirmDelete extends Component {
 
   handleSubmit(e) {
 
-    let params = e.target.getAttribute('data-userID');
+    let params = e.target.getAttribute('data-clienteID');
 
     axios({
       method: 'delete',
       responseType: 'json',
-      url: `${this.props.server}/api/users/${params}`,
+      url: `${this.props.server}/api/clientes/${params}`,
     })
     .then((response) => {
       this.handleClose();
-      this.props.onUserDeleted(response.data.result);
+      this.props.onClienteDeleted(response.data.result);
     })
     .catch((err) => {
       this.handleClose();
@@ -53,10 +53,10 @@ class ModalConfirmDelete extends Component {
       >
         <Modal.Header>{this.props.headerTitle}</Modal.Header>
         <Modal.Content>
-          <p>Esta seguro de eliminar <strong>{this.props.user.nombre + " " + this.props.user.apellido} </strong>?</p>
+          <p>Esta seguro de eliminar <strong>{this.props.cliente.nombre + " " + this.props.cliente.apellido} </strong>?</p>
         </Modal.Content>
         <Modal.Actions>
-          <Button onClick={this.handleSubmit} data-userID={this.props.user._id} color='red'>Si</Button>
+          <Button onClick={this.handleSubmit} data-clienteID={this.props.cliente._id} color='red'>Si</Button>
           <Button onClick={this.handleClose} color='red'>No</Button>
           </Modal.Actions>
       </Modal>

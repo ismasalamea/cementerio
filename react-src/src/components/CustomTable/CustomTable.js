@@ -171,7 +171,7 @@ class CustomTable extends PureComponent {
 									buttonSubmitTitle=''
 									buttonColor='green'
 									valores={item}
-									onUserUpdated={this.props.onUserUpdated}
+									onClienteUpdated={this.props.onClienteUpdated}
 									server={this.props.server}
 									iconName='dollar'
 									buttonSize='mini'
@@ -183,8 +183,8 @@ class CustomTable extends PureComponent {
 									buttonTriggerTitle=''
 									buttonSubmitTitle='Guardar'
 									buttonColor='blue'
-									userID={item._id}
-									onUserUpdated={this.props.onUserUpdated}
+									clienteID={item._id}
+									onClienteUpdated={this.props.onClienteUpdated}
 									server={this.props.server}
 									iconName='write'
 									buttonSize='mini'
@@ -193,8 +193,8 @@ class CustomTable extends PureComponent {
 									headerTitle='Eliminar'
 									buttonTriggerTitle=''
 									buttonColor='red'
-									user={item}
-									onUserDeleted={this.props.onUserDeleted}
+									cliente={item}
+									onClienteDeleted={this.props.onClienteDeleted}
 									server={this.props.server}
 									iconName='delete'
 								/>

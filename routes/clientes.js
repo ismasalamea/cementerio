@@ -3,7 +3,7 @@ const router = express.Router();
 const rateLimit = require('express-rate-limit');
 const mongoose = require('mongoose');
 
-const User = require('../models/clientes');
+const Cliente = require('../models/clientes');
 
 // Attempt to limit spam post requests for inserting data
 const minutes = 5;
@@ -18,7 +18,7 @@ const postLimiter = rateLimit({
 
 // READ (ONE)
 router.get('/:id', (req, res) => {
-  User.findById(req.params.id)
+  Cliente.findById(req.params.id)
     .then((result) => {
       res.json(result);
     })
@@ -29,7 +29,7 @@ router.get('/:id', (req, res) => {
 
 // READ (ALL)
 router.get('/', (req, res) => {
-  User.find({})
+  Cliente.find({})
     .then((result) => {
       res.json(result);
     })
@@ -42,7 +42,7 @@ router.get('/', (req, res) => {
 // CREATE
 router.post('/', postLimiter, (req, res) => {
 
-  let newClientes = new Clientes({
+  let newCliente = new Cliente({
     boveda:         req.body.boveda,
     tipo:           req.body.tipo,
     forma:          req.body.forma,
@@ -61,7 +61,7 @@ router.post('/', postLimiter, (req, res) => {
     causamuerte:    req.body.causamuerte
   });
 
-  newClientes.save()
+  newCliente.save()
     .then((result) => {
       res.json({
         success: true,
@@ -179,9 +179,9 @@ router.put('/:id', (req, res) => {
     causamuerte:    req.body.causamuerte
   };
 
-  User.findOneAndUpdate({ _id: req.params.id }, updatedUser, { runValidators: true, context: 'query' })
+  Cliente.findOneAndUpdate({ _id: req.params.id }, updatedCliente, { runValidators: true, context: 'query' })
     .then((oldResult) => {
-      User.findOne({ _id: req.params.id })
+      Cliente.findOne({ _id: req.params.id })
         .then((newResult) => {
           res.json({
             success: true,
@@ -286,7 +286,7 @@ router.put('/:id', (req, res) => {
 // DELETE
 router.delete('/:id', (req, res) => {
 
-  User.findByIdAndRemove(req.params.id)
+  Cliente.findByIdAndRemove(req.params.id)
     .then((result) => {
       res.json({
         success: true,

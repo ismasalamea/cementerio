@@ -63,8 +63,8 @@ class FormUser extends Component {
 
   UNSAFE_componentWillMount() {
     // Fill in the form with the appropriate data if user id is provided
-    if (this.props.userID) {
-      axios.get(`${this.props.server}/api/users/${this.props.userID}`)
+    if (this.props.clienteID) {
+      axios.get(`${this.props.server}/api/clientes/${this.props.clienteID}`)
         .then((response) => {
           this.setState({
             boveda: response.data.boveda,
@@ -145,7 +145,7 @@ class FormUser extends Component {
     // Prevent browser refresh
     e.preventDefault();
    // this.handleImageUpload(this.state.certificado);
-    const user = {
+    const cliente = {
       boveda: this.state.boveda,
       tipo: this.state.tipo,      
       forma: this.state.forma,    
@@ -166,21 +166,21 @@ class FormUser extends Component {
 
     // Acknowledge that if the user id is provided, we're updating via PUT
     // Otherwise, we're creating a new data via POST
-    const method = this.props.userID ? 'put' : 'post';
-    const params  = this.props.userID ? this.props.userID : '';
+    const method = this.props.clienteID ? 'put' : 'post';
+    const params  = this.props.clienteID ? this.props.clienteID : '';
 
     axios({
       method: method,
       responseType: 'json',
-      url: `${this.props.server}/api/users/${params}`,
-      data: user
+      url: `${this.props.server}/api/clientes/${params}`,
+      data: cliente
     })
       .then((response) => {
         this.setState({
           formClassName: 'success',
           formSuccessMessage: response.data.msg
         });
-        if (!this.props.userID) {
+        if (!this.props.clienteID) {
           this.setState({
             boveda: '',
             tipo: '',
@@ -198,10 +198,10 @@ class FormUser extends Component {
             observacion:'',
             certificado: '',
             causamuerte: ''          });
-          this.props.onUserAdded(response.data.result);
+          this.props.onClienteAdded(response.data.result);
         }
         else {
-          this.props.onUserUpdated(response.data.result);
+          this.props.onClienteUpdated(response.data.result);
         }
 
       })

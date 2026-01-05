@@ -21,9 +21,9 @@ class ModalUser extends Component {
           <FormUser
             buttonSubmitTitle={this.props.buttonSubmitTitle}
             buttonColor={this.props.buttonColor}
-            userID={this.props.userID}
-            onUserAdded={this.props.onUserAdded}
-            onUserUpdated={this.props.onUserUpdated}
+            clienteID={this.props.clienteID}
+            onClienteAdded={this.props.onClienteAdded}
+            onClienteUpdated={this.props.onClienteUpdated}
             server={this.props.server}
           />
         </Modal.Content>
