@@ -17,6 +17,7 @@ class App extends Component {
     this.handleClienteAdded = this.handleClienteAdded.bind(this);
     this.handleClienteUpdated = this.handleClienteUpdated.bind(this);
     this.handleClienteDeleted = this.handleClienteDeleted.bind(this);
+    this.handleLogout = this.handleLogout.bind(this);
 
   }
 
@@ -61,14 +62,24 @@ class App extends Component {
     clientes = clientes.filter(u => { return u._id !== cliente._id; });
     this.setState({ clientes: clientes });
   }
-
+  // Logout: intenta usar un callback pasado por props para volver a la pantalla de login sin recargar
+  handleLogout(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (this.props && typeof this.props.onLogout === 'function') {
+      this.props.onLogout();
+    } else {
+      // fallback: recargar la página
+      window.location.reload();
+    }
+  }
   render() {
     return (
       <div>  
         <div className='App'>
           <p className='App-intro'>Cementerio - GAD de la Parroquia Sayausi 
           </p>
-          <div className='App-subintro' >Usuario: {this.props.name}</div> 
+          <div className='App-subintro' >Usuario: {this.props.name} - <button href=" " onClick={this.handleLogout}>Salir</button></div> 
+          
         </div>
         <Container>
           <Framework

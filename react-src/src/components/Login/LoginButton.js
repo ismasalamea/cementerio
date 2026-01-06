@@ -55,7 +55,7 @@ function LoginButton() {
         setErrorMessages({ name: "usuario", message: errors.usuario });
       }
     } catch (error) {
-      setErrorMessages({ name: "usuario", message: "Error de red" });
+      setErrorMessages({ name: "usuario", message: "No se puede iniciar sesión - Contactar con el Administrador" });
       console.error(error);
     }
   };
@@ -66,44 +66,59 @@ function LoginButton() {
       <div className="error">{errorMessages.message}</div>
     );
 
-
+  const handleLogoutFromApp = () => {
+    setIsSubmitted(false);
+    setUsuario('');
+    setErrorMessages({});
+  };
 
     
   // JSX code for login form
   const renderForm = (
-    <div>  
-    <div className='App'>
-      <p className='App-intro'>Cementerio - GAD de la Parroquia Sayausi</p>
-    </div>    
-    <div className="app">
-      <div className="login-form">
-        <div className="title">Ingresar</div>
-    <div className="form">
-      <form onSubmit={handleSubmit}>
-        <div className="input-container">
-          <label>Usuario </label>
-          <input type="text" name="usuario" required />
-          {renderErrorMessage("usuario")}
-        </div>
-        <div className="input-container">
-          <label>Contrasena </label>
-          <input type="password" name="contrasena" required />
-          {renderErrorMessage("contrasena")}
-        </div>
-        <div className="button-container">
-          <input type="submit" value="Ingresar" name="Login"/>
-        </div>
-      </form>
-    </div>
-    </div>
-    </div>
-
-    <br />
+    <div>
+      <div className='App'>
+        <p className='App-intro'></p>
       </div>
+      <div className="app">
+        <div className="login-card">
+          <div >
+
+    
+            <p className="login-header" align="center"><img alt="GAD  de la Parroquia Sayausi"src="https://res.cloudinary.com/curso-node-jism/image/upload/v1661789319/sayausi/logo_qh6nxj.jpg" height="120" ></img></p>
+        <p className="title"><h5>Sistema Cementerio</h5></p>            
+            <p className="subtitle">Ingreso al panel de administración</p>
+          </div>
+
+          <form className="form" onSubmit={handleSubmit} noValidate>
+            <div className="field">Usuario:
+              <input type="text" name="usuario" placeholder="Usuario" required />
+            </div>
+
+            <div className="field">Contraseña:
+              <input type="password" name="contrasena" placeholder="Contraseña" required />
+            </div>
+
+            <div className="actions">
+              <button className="btn" type="submit">Ingresar</button>
+            </div>
+            <div align="center">
+                  {renderErrorMessage("usuario")}
+                  {renderErrorMessage("contrasena")}
+            </div>
+                               
+          </form>
+
+ 
+        </div>
+      </div>
+    </div>
   );
 
-  return (  
-        isSubmitted ? <App name={Usuario}/> : renderForm
+  // callback para pasar a App y permitir que vuelva al formulario sin recargar
+
+
+  return (
+    isSubmitted ? <App name={Usuario} onLogout={handleLogoutFromApp} /> : renderForm
   );
 }
 

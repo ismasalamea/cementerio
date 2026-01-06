@@ -10,46 +10,79 @@
     background-color: #f8f9fd;
   }
   
-  input[type="text"],
-  input[type="password"] {
-    height: 25px;
-    border: 1px solid rgba(0, 0, 0, 0.2);
-  }
-  
-  input[type="submit"] {
-    margin-top: 10px;
-    cursor: pointer;
-    font-size: 15px;
-    background: #5a1b0b;
-    border: 1px solid #01d28e;
-    color: #fff;
-    padding: 10px 20px;
-  }
-  
-  input[type="submit"]:hover {
-    background: #baee2c;
-  }
-  
-  .button-container {
-    display: flex;
-    justify-content: center;
-  }
-  
-  .login-form {
-    background-color: white;
-    padding: 2rem;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-  }
+/* Modern inputs */
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e6eef6;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: inset 0 1px 2px rgba(16,24,40,0.03);
+  transition: border-color .15s ease, box-shadow .15s ease, transform .05s ease;
+  font-size: 14px;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus {
+  outline: none;
+  border-color: #ff6863;
+  box-shadow: 0 8px 24px rgba(108,99,255,0.12);
+  transform: translateY(-1px);
+}
+
+/* Buttons and actions */
+.button-container,
+.actions {
+  display: flex;
+  justify-content: center;
+}
+
+.btn {
+  cursor: pointer;
+  font-size: 15px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  color: #fff;
+  background: linear-gradient(90deg,#6c63ff,#5b8cff);
+  box-shadow: 0 6px 18px rgba(92,99,255,0.18);
+  transition: transform .08s ease, box-shadow .12s ease;
+  width: 100%;
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(92,99,255,0.16); }
+
+.btn.secondary { background: #f3f4f6; color: #333; box-shadow: none; }
+
+/* Card layout */
+.login-card {
+  background-color: #f0bfbf;
+  padding: 2rem;
+  max-width: 380px;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(16,24,40,0.08);
+}
+
+.login-header h2 { margin:0; font-size: 22px; color: #111827; text-align: center;}
+.title h5 {text-align: center; margin-top:6px; font-size: 13px; color:#424549; }
+.subtitle {text-align: center; margin-top:6px; font-size: 13px; color:#6b7280; }
+
+.field { margin: 12px 0; display:block; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif}
+.error { color: #ef4444; font-size: 12px; margin-top:6px; }
+
+.login-footer { margin-top: 12px; text-align:center; }
+.forgot { color: #6b7280; font-size:13px; text-decoration: none; }
+.forgot:hover { color: #111827; text-decoration: underline; }
   
   .list-container {
     display: flex;
   }
   
-  .error {
-    color: red;
-    font-size: 12px;
-  }
-  
+  /* legacy classes kept for compatibility */
   .title {
     font-size: 25px;
     margin-bottom: 20px;
