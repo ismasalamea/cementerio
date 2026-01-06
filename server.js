@@ -9,10 +9,10 @@ const config = require('./config/db');
 mongoose.Promise = global.Promise;
 // Connect to the database
 mongoose.connect(config.db, {
- // useNewUrlParser: true,
+  useNewUrlParser: true,
  // useUnifiedTopology: true,
-  //useCreateIndex: true,
-  //useFindAndModify:false
+ // useCreateIndex: true,
+ // useFindAndModify:false
 });
 
 let db = mongoose.connection;
@@ -31,13 +31,19 @@ const app = express();
 // Don't touch this if you don't know it
 // We are using this for the express-rate-limit middleware
 // See: https://github.com/nfriedly/express-rate-limit
-app.enable('trust proxy');
+//app.enable('trust proxy');
 
 // Set public folder using built-in express.static middleware
 app.use(express.static('public'));
 
+
 // Set body parser middleware
 app.use(bodyParser.json());
+// Parse application/x-www-form-urlencoded
+app.use(express.urlencoded({ extended: true }));
+
+
+
 
 // Enable cross-origin access through the CORS middleware
 // NOTICE: For React development server only!
@@ -48,6 +54,7 @@ app.use(bodyParser.json());
 // Initialize routes middleware
 app.use('/api/clientes', require('./routes/clientes'));
 app.use('/api/pagos', require('./routes/pagos'));
+app.use('/api/usuarios', require('./routes/usuarios'));
 
 // Use express's default error handling middleware
 app.use((err, req, res, next) => {

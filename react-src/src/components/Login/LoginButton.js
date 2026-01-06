@@ -6,47 +6,56 @@ function LoginButton() {
   // React States
   const [errorMessages, setErrorMessages] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [Usuario, setUsuario] = useState({});
+  const [Usuario, setUsuario] = useState('');
   
-
-  // User Login info
-  const database = [
-    {
-      username: "admin2023",
-      password: "admin2023"
-    },
-    {
-      username: "xxxxsssss",
-      password: "tutututut"
-    }
-  ];
+  // Ahora se consulta la API en: http://localhost:3000/api/usuarios/{id}
+  // El endpoint debe devolver JSON con { username, password, ... }
+ 
 
   const errors = {
-    uname: "Usuario Incorrecto",
-    pass: "Contrasena Incorrecta"
+    usuario: "Usuario Incorrecto",
+    contrasena: "Contrasena Incorrecta"
   };
 
-  const handleSubmit = (event) => {
-    //Prevent page reload
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    const { usuario, contrasena } = document.forms[0];
+    console.log(usuario.value);
+    console.log(contrasena.value);
+    try {
+      const res = await fetch(`http://localhost:3000/api/usuarios/login/`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          usuario: usuario.value,
+          contrasena: contrasena.value
+        })
+      });
 
-    var { uname, pass } = document.forms[0];
-
-    // Find user login info
-    const userData = database.find((user) => user.username === uname.value);
-
-    // Compare user info
-    if (userData) {
-      if (userData.password !== pass.value) {
-        // Invalid password
-        setErrorMessages({ name: "pass", message: errors.pass });
-      } else {
-        setUsuario(userData.username)
-        setIsSubmitted(true);
+      if (!res.ok) {
+        if (res.status === 404) {
+          setErrorMessages({ name: "usuario", message: errors.usuario });
+        } else {
+          setErrorMessages({ name: "usuario", message: "Error del servidor" });
+        }
+        return;
       }
-    } else {
-      // Username not found
-      setErrorMessages({ name: "uname", message: errors.uname });
+
+      const userData = await res.json();
+
+      if (userData && userData.contrasena === contrasena.value) {
+        setUsuario(userData.username);
+        setIsSubmitted(true);
+      } else if (userData) {
+        setErrorMessages({ name: "contrasena", message: errors.contrasena });
+      } else {
+        setErrorMessages({ name: "usuario", message: errors.usuario });
+      }
+    } catch (error) {
+      setErrorMessages({ name: "usuario", message: "Error de red" });
+      console.error(error);
     }
   };
 
@@ -72,13 +81,13 @@ function LoginButton() {
       <form onSubmit={handleSubmit}>
         <div className="input-container">
           <label>Usuario </label>
-          <input type="text" name="uname" required />
-          {renderErrorMessage("uname")}
+          <input type="text" name="usuario" required />
+          {renderErrorMessage("usuario")}
         </div>
         <div className="input-container">
           <label>Contrasena </label>
-          <input type="password" name="pass" required />
-          {renderErrorMessage("pass")}
+          <input type="password" name="contrasena" required />
+          {renderErrorMessage("contrasena")}
         </div>
         <div className="button-container">
           <input type="submit" value="Ingresar" name="Login"/>
