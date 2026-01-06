@@ -46,7 +46,8 @@ function LoginButton() {
       const userData = await res.json();
 
       if (userData && userData.contrasena === contrasena.value) {
-        setUsuario(userData.username);
+        // backend stores the field as `usuario` not `username`
+        setUsuario(userData.usuario || userData.username || usuario.value);
         setIsSubmitted(true);
       } else if (userData) {
         setErrorMessages({ name: "contrasena", message: errors.contrasena });
@@ -76,7 +77,7 @@ function LoginButton() {
     </div>    
     <div className="app">
       <div className="login-form">
-        <div className="title">Credenciales de Acceso </div>
+        <div className="title">Ingresar</div>
     <div className="form">
       <form onSubmit={handleSubmit}>
         <div className="input-container">

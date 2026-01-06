@@ -38,6 +38,27 @@ router.get('/login', (req, res) => {
     });
 });
 
+// LOGIN (POST) - accept JSON body with usuario and contrasena
+router.post('/login', postLimiter, (req, res) => {
+  const usuario = req.body.usuario;
+  const contrasena = req.body.contrasena;
+
+  if (!contrasena) {
+    return res.status(400).json({ success: false, msg: 'Contraseña requerida' });
+  }
+
+  Usuario.findOne({ usuario: usuario, contrasena: contrasena })
+    .then((result) => {
+      if (!result) {
+        return res.status(404).json({ success: false, msg: 'Credenciales incorrectas' });
+      }
+      res.json(result);
+    })
+    .catch((err) => {
+      res.status(500).json({ success: false, msg: `Algo salio mal. ${err}` });
+    });
+});
+
 // READ (ALL)
 router.get('/', (req, res) => {
   Usuario.find({})
