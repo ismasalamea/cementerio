@@ -90,11 +90,11 @@ function LoginButton() {
             </div>
 
             <form className="form login-form" onSubmit={handleSubmit} noValidate>
-              <div className="field">Usuario:
+              <div className="field">
                 <input type="text" name="usuario" placeholder="Usuario" required />
               </div>
 
-              <div className="field">Contraseña:
+              <div className="field">
                 <input type="password" name="contrasena" placeholder="Contraseña" required />
               </div>
 
