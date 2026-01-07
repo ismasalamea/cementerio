@@ -75,40 +75,45 @@ function LoginButton() {
     
   // JSX code for login form
   const renderForm = (
-    <div>
+    <div> 
       <div className='App'>
         <p className='App-intro'></p>
       </div>
       <div className="app">
         <div className="login-card">
-          <div >
+          
+          <div className="login-content">
+            <div className="login-image">
+       
 
-    
-            <p className="login-header" align="center"><img alt="GAD  de la Parroquia Sayausi"src="https://res.cloudinary.com/curso-node-jism/image/upload/v1661789319/sayausi/logo_qh6nxj.jpg" height="120" ></img></p>
-        <p className="title"><h5>Sistema Cementerio</h5></p>            
-            <p className="subtitle">Ingreso al panel de administración</p>
+              <img alt="GAD  de la Parroquia Sayausi" src="https://res.cloudinary.com/curso-node-jism/image/upload/v1661789319/sayausi/logo_qh6nxj.jpg" />
+            </div>
+
+            <form className="form login-form" onSubmit={handleSubmit} noValidate>
+              <div className="field">Usuario:
+                <input type="text" name="usuario" placeholder="Usuario" required />
+              </div>
+
+              <div className="field">Contraseña:
+                <input type="password" name="contrasena" placeholder="Contraseña" required />
+              </div>
+
+              <div className="actions">
+                <button className="btn" type="submit">Ingresar</button>
+              </div>
+              <div align="center">
+                    {renderErrorMessage("usuario")}
+                    {renderErrorMessage("contrasena")}
+              </div>
+                                        
+            </form>
           </div>
 
-          <form className="form" onSubmit={handleSubmit} noValidate>
-            <div className="field">Usuario:
-              <input type="text" name="usuario" placeholder="Usuario" required />
-            </div>
+          <footer className="login-footer">
+            <div className="footer-title">Sistema de Administración del Cementerio</div>
+            <div className="footer-copy">© {new Date().getFullYear()} PC Web Soluciones</div>
+          </footer>
 
-            <div className="field">Contraseña:
-              <input type="password" name="contrasena" placeholder="Contraseña" required />
-            </div>
-
-            <div className="actions">
-              <button className="btn" type="submit">Ingresar</button>
-            </div>
-            <div align="center">
-                  {renderErrorMessage("usuario")}
-                  {renderErrorMessage("contrasena")}
-            </div>
-                               
-          </form>
-
- 
         </div>
       </div>
     </div>

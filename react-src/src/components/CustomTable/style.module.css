@@ -1,10 +1,17 @@
+.tableWrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
 .tablas {
-	width: 100%;
-	background-color:aqua;
+	width: 1248px; /* ancho fijo */
+	table-layout: fixed; /* forzar ancho fijo */
+	margin: 0 auto;
 	border-collapse: separate;
 	border-spacing: 0px 8px;
-	max-width: 1248px;
+	background-color: transparent;
 }
+
+/* ensure cells truncate when overflowing */
+.tablas th, .tablas td { overflow: hidden; text-overflow: ellipsis; white-space: wrap; }
+
 
 .header {
 	display: flex;

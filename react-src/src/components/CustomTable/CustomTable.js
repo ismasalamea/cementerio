@@ -158,8 +158,8 @@ class CustomTable extends PureComponent {
 						<Table.Cell >
 							<Icon color={item.estado ? 'green' : 'red'} name={item.estado ? 'checkmark box' : 'cancel'} size='large' />
 						</Table.Cell>
-						<Table.Cell textAlign='center'>
-							<Button.Group size='mini'>
+						<Table.Cell >
+							<Button.Group size='mini' >
 								<ShowCertificado
 									valores={item}
 									buttonTriggerTitle=''
@@ -264,11 +264,13 @@ class CustomTable extends PureComponent {
 
 	render() {
 		return (
-			<Table celled className={Styles.tablas}>
-				{this.renderHeaders()}
-				{this.renderData()}
-				{this.renderFooter()}
-			</Table>
+			<div className={Styles.tableWrapper}>
+				<Table celled className={Styles.tablas}>
+					{this.renderHeaders()}
+					{this.renderData()}
+					{this.renderFooter()}
+				</Table>
+			</div>
 		);
 	}
 }
