@@ -71,22 +71,12 @@ class CustomTable extends PureComponent {
 	searchOnData = (query, data) => {
 		return query
 			? data.filter((item) => {
-				let obj = {};
-				for (let key of Object.keys(item)) {
-					obj[key] = item[key];
-				}
-				for (let key of Object.keys(obj)) {
-					try {
-						let value = obj[key];
-						query = query.toString().toLowerCase();
-						let re = new RegExp("W*(" + query + ")W*");
-						if (re.test(value.toString().toLowerCase())) {
-							return true;
-						} else if (re.test(value)) {
+				for (let key in item) {
+					if (item.hasOwnProperty(key)) {
+						const value = item[key];
+						if (value && value.toString().toLowerCase().includes(query.toString().toLowerCase())) {
 							return true;
 						}
-					} catch (e) {
-						return false;
 					}
 				}
 				return false;
@@ -97,7 +87,7 @@ class CustomTable extends PureComponent {
 	renderHeaders = () => {
 		const { headers } = this.props;
 		return (
-			<Table.Header fullWidth>
+			<Table.Header >
 				<Table.Row>
 					{(headers || []).map((item, index) => (
 						<Table.HeaderCell key={index} onClick={() => this.handleSort(item)}>
@@ -147,9 +137,9 @@ class CustomTable extends PureComponent {
 		return (
 			<Table.Body >
 				{(data || []).map((item, index) => (
-					<Table.Row >
+					<Table.Row key={item._id || index}>
 						{(labels || []).map((label, index) => (
-							<Table.Cell >
+							<Table.Cell key={index}>
 								<div className={Styles.cell}>									
 									{label === "fecha" ? item[label].split("T")[0] : item[label] || 0}
 								</div>

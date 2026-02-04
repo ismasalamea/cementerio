@@ -71,7 +71,7 @@ export default class Framework extends Component {
 			<CustomTable
 				data={this.props.data}
 				headers={["Codigo",  "Tipo","Propiedad", "Nombre", "Apellido", "Responsable", "Fecha", "Valor","Estado", "Acciones"]}
-				labels={["boveda", "tipo", "propiedad", "nombre", "apellido", "responsable", "fecha", "valor"]}
+				labels={["boveda", "tipo", "forma", "nombre", "apellido", "responsable", "fecha", "valor"]}
 				pageRows={20} //Optional
 				searchQuery={search} //Optional
 				footerPages={5} //Optional

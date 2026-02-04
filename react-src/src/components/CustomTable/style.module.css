@@ -1,8 +1,8 @@
 .tableWrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 .tablas {
-	width: 1248px; /* ancho fijo */
-	table-layout: fixed; /* forzar ancho fijo */
+	width: 100%; /* ancho fijo */
+	table-layout: auto; /* forzar ancho fijo */
 	margin: 0 auto;
 	border-collapse: separate;
 	border-spacing: 0px 8px;
@@ -10,7 +10,7 @@
 }
 
 /* ensure cells truncate when overflowing */
-.tablas th, .tablas td { overflow: hidden; text-overflow: ellipsis; white-space: wrap; }
+.tablas th, .tablas td { overflow: visible; text-overflow: clip; white-space: normal; }
 
 
 .header {
@@ -24,8 +24,8 @@
 }
 
 .cell {
-	text-overflow: ellipsis !important;
-	white-space: nowrap !important;
+	text-overflow: clip !important;
+	white-space: normal !important;
 }
 
 .container{
