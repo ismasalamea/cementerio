@@ -4,8 +4,8 @@ services:
     image: mongo:latest
   api:
     build: .
-    image: mern-crud
-    command: nodemon server
+    image: cementerio-sayausi
+    command: nodemon backend/server.js
     ports:
       - "3000:3000"
     environment:
@@ -15,17 +15,20 @@ services:
     volumes:
       - .:/usr/src/app
       - /usr/src/app/node_modules
+      - /usr/src/app/backend/node_modules
+      - /usr/src/app/frontend/node_modules
     depends_on:
       - db
   web:
-    image: mern-crud
-    command: npm start --prefix react-src
+    image: cementerio-sayausi
+    command: npm --prefix frontend start
     ports:
       - "4200:4200"
     environment:
       - "REACT_APP_API_URL=http://localhost:3000"
     volumes:
-      - ./react-src:/usr/src/app/react-src
-      - /usr/src/app/react-src/node_modules
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+      - /usr/src/app/frontend/node_modules
     depends_on:
       - api

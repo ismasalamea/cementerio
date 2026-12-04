@@ -1,36 +1,16 @@
 {
-  "name": "mern-crud",
-  "version": "0.1.0",
-  "description": "A simple records system using MongoDB, Express.js, React.js, and Node.js with real-time CRUD operations using Socket.io",
-  "main": "server.js",
+  "name": "cementerio-sayausi",
+  "version": "1.0.0",
+  "private": true,
   "scripts": {
-    "start": "node server",
+    "start": "npm --prefix backend start",
     "dev": "concurrently --kill-others --names backend,frontend \"npm run dev:backend\" \"npm run dev:frontend\"",
-    "dev:backend": "node server.js",
-    "dev:frontend": "npm --prefix react-src start",
-    "create-admin": "node scripts/createAdmin.js",
-    "test": "node --test test/usuarios.test.js"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/cefjoeii/mern-crud.git"
-  },
-  "keywords": [],
-  "author": "Ceferino Jose II",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/cefjoeii/mern-crud/issues"
-  },
-  "homepage": "https://github.com/cefjoeii/mern-crud#readme",
-  "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "body-parser": "^1.20.2",
-    "cors": "^2.8.5",
-    "dotenv": "^18.0.10",
-    "express": "^4.21.1",
-    "express-rate-limit": "^6.9.0",
-    "jsonwebtoken": "^9.0.3",
-    "mongoose": "^7.5.0"
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend start",
+    "create-admin": "npm --prefix backend run create-admin",
+    "migrate:clients": "npm --prefix backend run migrate:clients --",
+    "test": "npm --prefix backend test",
+    "build": "npm --prefix frontend run build"
   },
   "devDependencies": {
     "concurrently": "^9.2.5"

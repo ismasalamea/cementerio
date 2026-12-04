@@ -9,11 +9,12 @@ Sistema para administrar los registros del cementerio. El backend usa Node.js, E
 
 ## Instalación
 
-Desde la carpeta raíz del proyecto, instala las dependencias de ambos paquetes:
+Desde la carpeta raíz del proyecto, instala las dependencias del orquestador, del backend y del frontend:
 
 ```bash
 npm install
-npm --prefix react-src install
+npm --prefix backend install
+npm --prefix frontend install
 ```
 
 Configura la conexión a MongoDB en `.env`. Puedes crear ese archivo a partir de `.env.example` si aún no existe:
@@ -53,13 +54,35 @@ El login entrega una sesión temporal y guarda las contraseñas nuevas con hash.
 
 Después de iniciar sesión como administrador, selecciona **Usuarios** para listar, crear, editar, activar/desactivar o eliminar cuentas. Las contraseñas nunca se muestran; al editar, déjalas vacías para conservarlas. El sistema impide eliminar la propia cuenta o dejar la aplicación sin un administrador activo.
 
+## Configuración del título
+
+Los administradores pueden abrir **Configuración** desde el menú para actualizar el título, la dirección, el teléfono, el correo electrónico y el logo del sistema. El título y el logo aparecen en el inicio de sesión y en el menú lateral; los datos de contacto aparecen en el pie del login.
+
+## Bóvedas, responsables y difuntos
+
+La aplicación administra bóvedas, responsables y difuntos en colecciones independientes. Una bóveda puede asociarse a varios difuntos y cada difunto tiene un responsable.
+
+Para revisar la migración de los registros existentes, ejecuta desde la raíz:
+
+```bash
+npm run migrate:clients
+```
+
+El comando solo muestra el resumen y los conflictos; no crea ni modifica registros. Antes de aplicar la migración, realiza un respaldo de MongoDB y revisa que el resumen no reporte conflictos. Luego ejecuta:
+
+```bash
+npm run migrate:clients -- --apply
+```
+
+La aplicación crea los registros separados, actualiza las referencias de pagos a sus bóvedas y conserva la colección `clientes` como respaldo. No ejecutes `--apply` hasta validar el respaldo y el resultado del modo de revisión.
+
 ## Compilar el frontend
 
 ```bash
-npm --prefix react-src run build
+npm run build
 ```
 
-Los archivos de producción se generan en la carpeta `public` de la raíz.
+Los archivos de producción se generan en `backend/public`, desde donde Express sirve la aplicación.
 
 ## Docker
 
@@ -69,10 +92,9 @@ El proyecto también incluye una configuración de Docker Compose:
 docker-compose up
 ```
 
-## Estructura principal
+## Estructura del proyecto
 
-- `server.js`: servidor Express y montaje de las rutas.
-- `routes/`: endpoints REST para clientes, pagos y usuarios.
-- `models/`: modelos de MongoDB/Mongoose.
-- `react-src/`: aplicación React.
-- `config/db.js`: carga `DB` desde el entorno o usa MongoDB local como alternativa.
+- `backend/`: servidor Express, rutas, modelos, configuración, pruebas y scripts.
+- `frontend/`: aplicación React y recursos públicos.
+- `.env`: configuración local de base de datos y autenticación, en la raíz.
+- `package.json`: comandos para iniciar, probar y compilar ambos paquetes.

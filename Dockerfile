@@ -1,15 +1,15 @@
 FROM node:latest
 
-RUN mkdir -p /usr/src/app/react-src
 WORKDIR /usr/src/app
 
 RUN npm install -g nodemon
 
-COPY package.json /usr/src/app/
-RUN npm install
-
-COPY react-src/package.json /usr/src/app/react-src
-RUN npm install
+COPY package.json package-lock.json ./
+COPY backend/package.json backend/package-lock.json ./backend/
+COPY frontend/package.json frontend/package-lock.json ./frontend/
+RUN npm ci \
+  && npm --prefix backend ci \
+  && npm --prefix frontend ci
 
 COPY . /usr/src/app
 
