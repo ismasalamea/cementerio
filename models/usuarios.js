@@ -28,8 +28,14 @@ const UserSchema = new mongoose.Schema({
   },
   estado: {
     type: Boolean,
-    default:true,
-    required:[true, 'Estado es requerido.'],
+    default: true,
+    required: [true, 'Estado es requerido.']
+  },
+  rol: {
+    type: String,
+    enum: ['admin', 'usuario'],
+    default: 'usuario',
+    required: true
   },
 });
 

@@ -5,7 +5,11 @@
   "main": "server.js",
   "scripts": {
     "start": "node server",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "concurrently --kill-others --names backend,frontend \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "node server.js",
+    "dev:frontend": "npm --prefix react-src start",
+    "create-admin": "node scripts/createAdmin.js",
+    "test": "node --test test/usuarios.test.js"
   },
   "repository": {
     "type": "git",
@@ -19,10 +23,16 @@
   },
   "homepage": "https://github.com/cefjoeii/mern-crud#readme",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "body-parser": "^1.20.2",
     "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
     "express": "^4.21.1",
     "express-rate-limit": "^6.9.0",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^7.5.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
   }
 }

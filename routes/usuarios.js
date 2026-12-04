@@ -1,242 +1,215 @@
 const express = require('express');
-const router = express.Router();
+const bcrypt = require('bcryptjs');
 const rateLimit = require('express-rate-limit');
-const mongoose = require('mongoose');
-
 const Usuario = require('../models/usuarios');
+const { authenticateUser, createAccessToken, requireAdmin } = require('../middleware/userAuth');
 
-// Attempt to limit spam post requests for inserting data
-const minutes = 5;
-const postLimiter = rateLimit({
-  windowMs: minutes * 60 * 1000, // milliseconds
-  max: 100, // Limit each IP to 100 requests per windowMs 
-  delayMs: 0, // Disable delaying - full speed until the max limit is reached 
+const router = express.Router();
+const passwordRounds = 12;
+
+const loginLimiter = rateLimit({
+  windowMs: 5 * 60 * 1000,
+  max: 10,
   handler: (req, res) => {
-    res.status(429).json({ success: false, msg: `You made too many requests. Please try again after ${minutes} minutes.` });
+    res.status(429).json({ success: false, msg: 'Demasiados intentos. Inténtalo de nuevo en unos minutos.' });
   }
 });
 
-// READ (ONE) - for login
-router.get('/login', (req, res) => {
- // console.log(req.body.contrasena);
-  const usuario = req.body.usuario;
-  const contrasena = req.body.contrasena;
+const publicUser = (user) => ({
+  _id: user._id,
+  nombre: user.nombre,
+  apellido: user.apellido,
+  correo: user.correo,
+  usuario: user.usuario,
+  fecha: user.fecha,
+  estado: user.estado,
+  rol: user.rol || 'usuario'
+});
 
-  if (!contrasena) {
-    return res.status(400).json({ success: false, msg: 'Contraseña requerida' });
+const handleError = (res, error) => {
+  if (error.name === 'ValidationError') {
+    const message = Object.values(error.errors).map(({ message }) => message).join(' ');
+    return res.status(400).json({ success: false, msg: message });
+  }
+  if (error.code === 11000) {
+    return res.status(409).json({ success: false, msg: 'El nombre de usuario ya existe.' });
+  }
+  console.error(error);
+  return res.status(500).json({ success: false, msg: 'Ocurrió un error al procesar la solicitud.' });
+};
+
+router.post('/login', loginLimiter, async (req, res) => {
+  const username = typeof req.body.usuario === 'string' ? req.body.usuario.trim() : '';
+  const password = typeof req.body.contrasena === 'string' ? req.body.contrasena : '';
+
+  if (!username || !password) {
+    return res.status(400).json({ success: false, msg: 'Usuario y contraseña son requeridos.' });
   }
 
-  Usuario.findOne({ usuario: usuario, contrasena: contrasena })
-    .then((result) => {
-      if (!result) {
-        return res.status(404).json({ success: false, msg: 'Credenciales incorrectas' });
-      }
-      res.json(result);
-    })
-    .catch((err) => {
-      res.status(500).json({ success: false, msg: `Algo salio mal. ${err}` });
-    });
+  try {
+    const user = await Usuario.findOne({ usuario: username });
+    if (!user || user.estado === false) {
+      return res.status(401).json({ success: false, msg: 'Usuario o contraseña incorrectos.' });
+    }
+
+    const storedPassword = user.contrasena;
+    const isHashedPassword = /^\$2[aby]\$\d{2}\$/.test(storedPassword);
+    const passwordMatches = isHashedPassword
+      ? await bcrypt.compare(password, storedPassword)
+      : password === storedPassword;
+
+    if (!passwordMatches) {
+      return res.status(401).json({ success: false, msg: 'Usuario o contraseña incorrectos.' });
+    }
+
+    if (!isHashedPassword) {
+      user.contrasena = await bcrypt.hash(password, passwordRounds);
+      await user.save();
+    }
+
+    const token = createAccessToken(user._id.toString());
+    return res.json({ success: true, token, user: publicUser(user) });
+  } catch (error) {
+    return handleError(res, error);
+  }
 });
 
-// LOGIN (POST) - accept JSON body with usuario and contrasena
-router.post('/login', postLimiter, (req, res) => {
-  const usuario = req.body.usuario;
-  const contrasena = req.body.contrasena;
+router.use(authenticateUser, requireAdmin);
 
-  if (!contrasena) {
-    return res.status(400).json({ success: false, msg: 'Contraseña requerida' });
+router.get('/', async (req, res) => {
+  try {
+    const users = await Usuario.find({}).sort({ apellido: 1, nombre: 1 });
+    return res.json(users.map(publicUser));
+  } catch (error) {
+    return handleError(res, error);
+  }
+});
+
+router.get('/:id', async (req, res) => {
+  try {
+    const user = await Usuario.findById(req.params.id);
+    if (!user) {
+      return res.status(404).json({ success: false, msg: 'Usuario no encontrado.' });
+    }
+    return res.json(publicUser(user));
+  } catch (error) {
+    return handleError(res, error);
+  }
+});
+
+router.post('/', async (req, res) => {
+  const password = typeof req.body.contrasena === 'string' ? req.body.contrasena : '';
+  if (password.length < 8) {
+    return res.status(400).json({ success: false, msg: 'La contraseña debe tener al menos 8 caracteres.' });
+  }
+  if (req.body.rol && !['admin', 'usuario'].includes(req.body.rol)) {
+    return res.status(400).json({ success: false, msg: 'El rol seleccionado no es válido.' });
   }
 
-  Usuario.findOne({ usuario: usuario, contrasena: contrasena })
-    .then((result) => {
-      if (!result) {
-        return res.status(404).json({ success: false, msg: 'Credenciales incorrectas' });
+  try {
+    const username = typeof req.body.usuario === 'string' ? req.body.usuario.trim() : '';
+    if (await Usuario.exists({ usuario: username })) {
+      return res.status(409).json({ success: false, msg: 'El nombre de usuario ya existe.' });
+    }
+
+    const user = new Usuario({
+      nombre: req.body.nombre,
+      apellido: req.body.apellido,
+      correo: req.body.correo,
+      usuario: username,
+      contrasena: await bcrypt.hash(password, passwordRounds),
+      fecha: req.body.fecha,
+      estado: req.body.estado === undefined ? true : req.body.estado,
+      rol: req.body.rol || 'usuario'
+    });
+
+    await user.save();
+    return res.status(201).json({
+      success: true,
+      msg: 'Usuario creado correctamente.',
+      result: publicUser(user)
+    });
+  } catch (error) {
+    return handleError(res, error);
+  }
+});
+
+router.put('/:id', async (req, res) => {
+  try {
+    const user = await Usuario.findById(req.params.id);
+    if (!user) {
+      return res.status(404).json({ success: false, msg: 'Usuario no encontrado.' });
+    }
+    const wasAdmin = user.rol === 'admin';
+
+    const fields = ['nombre', 'apellido', 'correo', 'fecha', 'estado'];
+    fields.forEach((field) => {
+      if (req.body[field] !== undefined) user[field] = req.body[field];
+    });
+
+    if (req.body.usuario !== undefined) {
+      const username = typeof req.body.usuario === 'string' ? req.body.usuario.trim() : '';
+      if (await Usuario.exists({ usuario: username, _id: { $ne: user._id } })) {
+        return res.status(409).json({ success: false, msg: 'El nombre de usuario ya existe.' });
       }
-      res.json(result);
-    })
-    .catch((err) => {
-      res.status(500).json({ success: false, msg: `Algo salio mal. ${err}` });
-    });
-});
+      user.usuario = username;
+    }
 
-// READ (ALL)
-router.get('/', (req, res) => {
-  Usuario.find({})
-    .then((result) => {
-      res.json(result);
-    })
-    .catch((err) => {
-      res.status(500).json({ success: false, msg: `Algo salio mal. ${err}` });
-    });
-});
-
-
-// CREATE
-router.post('/', postLimiter, (req, res) => {
-console.log(req.body);
-  let newUsuario = new Usuario({
-    nombre:         req.body.nombre,
-    apellido:       req.body.apellido,
-    correo:         req.body.correo,
-    usuario:        req.body.usuario,
-    contrasena :    req.body.contrasena, 
-    fecha:          req.body.fecha,
-    estado:         req.body.estado
-  });
-
-  newUsuario.save()
-    .then((result) => {
-      res.json({
-        success: true,
-        msg: `Registro Agregado!`,
-        result: {
-          _id:          result._id,
-          nombre:       result.nombre,
-          apellido:     result.apellido,  
-          correo:       result.correo,
-          usuario:      result.usuario,
-          contrasena:   result.contrasena,
-          fecha:        result.fecha,
-          estado:       result.estado
-        }
-      });
-    })
-    .catch((err) => {
-  //    console.log(err);
-      if (err.errors) {
-
-        if (err.errors.nombre) {
-          res.status(400).json({ success: false, msg: err.errors.nombre.message });
-          return;
-        }
-        if (err.errors.apellido) {
-          res.status(400).json({ success: false, msg: err.errors.apellido.message });
-          return;
-        }
-        if (err.errors.correo) {
-          res.status(400).json({ success: false, msg: err.errors.correo.message });
-          return;
-        }
-        if (err.errors.usuario) {
-          res.status(400).json({ success: false, msg: err.errors.usuario.message });
-          return;
-        }
-        if (err.errors.contrasena) {
-          res.status(400).json({ success: false, msg: err.errors.contrasena.message });
-          return;
-        }
-        if (err.errors.fecha) {
-          res.status(400).json({ success: false, msg: err.errors.fecha.message });
-          return;
-        }
-        if (err.errors.estado) {
-          res.status(400).json({ success: false, msg: err.errors.estado.message });
-          return;
-        }
-        // Show failed if all else fails for some reasons
-        res.status(500).json({ success: false, msg: `Algo esta mal ${err}` });
+    if (req.body.rol !== undefined) {
+      if (!['admin', 'usuario'].includes(req.body.rol)) {
+        return res.status(400).json({ success: false, msg: 'El rol seleccionado no es válido.' });
       }
-    });
-});
+      user.rol = req.body.rol;
+    }
 
-// UPDATE
-router.put('/:id', (req, res) => {
-
-
-  let updatedUsuario = {
-    nombre:         req.body.nombre,
-    apellido:       req.body.apellido,
-    correo:         req.body.correo,
-    usuario:        req.body.usuario,
-    contrasena :    req.body.contrasena,
-    fecha:          req.body.fecha,
-    estado:         req.body.estado,
-  };
-
-  Usuario.findOneAndUpdate({ _id: req.params.id }, updatedUsuario, { runValidators: true, context: 'query' })
-    .then((oldResult) => {
-      Usuario.findOne({ _id: req.params.id })
-        .then((newResult) => {
-          res.json({
-            success: true,
-            msg: `Usuario Actualizado!`,
-            result: 
-            {
-              _id: newResult._id,
-              nombre:         newResult.nombre,
-              apellido:       newResult.apellido,    
-              correo:         newResult.correo,
-              usuario:        newResult.usuario,
-              contrasena:     newResult.contrasena, 
-              fecha:          newResult.fecha,           
-              estado:         newResult.estado,
-            }
-          });
-        })
-        .catch((err) => {
-          res.status(500).json({ success: false, msg: `Algo saliooooo mal!. ${err}` });
-          return;
-        });
-    })
-    .catch((err) => {
-      if (err.errors) {
-        if (err.errors.nombre) {
-          res.status(400).json({ success: false, msg: err.errors.nombre.message });
-          return;
-        }
-        if (err.errors.apellido) {
-          res.status(400).json({ success: false, msg: err.errors.apellido.message });
-          return;
-        }
-        if (err.errors.correo) {
-          res.status(400).json({ success: false, msg: err.errors.correo.message });
-          return;
-        }
-        if (err.errors.usuario) {
-          res.status(400).json({ success: false, msg: err.errors.usuario.message });
-          return;
-        }
-        if (err.errors.contrasena) {
-          res.status(400).json({ success: false, msg: err.errors.contrasena.message });
-          return;
-        }
-        if (err.errors.fecha) {
-          res.status(400).json({ success: false, msg: err.errors.fecha.message });
-          return;
-        }
-        if (err.errors.estado) {
-          res.status(400).json({ success: false, msg: err.errors.estado.message });
-          return;
-        }
-        // Show failed if all else fails for some reasons
-        res.status(500).json({ success: false, msg: `Algo salios mal. ${err}` });
+    if (req.body.contrasena) {
+      if (typeof req.body.contrasena !== 'string' || req.body.contrasena.length < 8) {
+        return res.status(400).json({ success: false, msg: 'La contraseña debe tener al menos 8 caracteres.' });
       }
+      user.contrasena = await bcrypt.hash(req.body.contrasena, passwordRounds);
+    }
+
+    if (wasAdmin && (user.rol !== 'admin' || user.estado === false) &&
+      await Usuario.countDocuments({ rol: 'admin', estado: { $ne: false } }) <= 1) {
+      return res.status(409).json({ success: false, msg: 'Debe quedar al menos un administrador activo.' });
+    }
+
+    await user.save();
+    return res.json({
+      success: true,
+      msg: 'Usuario actualizado correctamente.',
+      result: publicUser(user)
     });
+  } catch (error) {
+    return handleError(res, error);
+  }
 });
 
-// DELETE
-router.delete('/:id', (req, res) => {
-console.log(req.params.id);
-  Usuario.findByIdAndRemove(req.params.id)
-    .then((result) => {
-      res.json({
-        success: true,
-        msg: `Usuario eliminado.`,
-        result: {
-          _id:          result._id,
-          nombre:       result.nombre,
-          apellido:     result.apellido,
-          correo:       result.correo,
-          usuario:      result.usuario,
-          contrasena:   result.contrasena,
-          fecha:        result.fecha,
-          estado:       result.estado,
-        }
-      });
-    })
-    .catch((err) => {
-      res.status(404).json({ success: false, msg: 'Nada para eliminar.' });
+router.delete('/:id', async (req, res) => {
+  try {
+    if (req.auth.userId === req.params.id) {
+      return res.status(400).json({ success: false, msg: 'No puedes eliminar tu propia cuenta.' });
+    }
+
+    const user = await Usuario.findById(req.params.id);
+    if (!user) {
+      return res.status(404).json({ success: false, msg: 'Usuario no encontrado.' });
+    }
+
+    if (user.rol === 'admin' && user.estado !== false &&
+      await Usuario.countDocuments({ rol: 'admin', estado: { $ne: false } }) <= 1) {
+      return res.status(409).json({ success: false, msg: 'Debe quedar al menos un administrador activo.' });
+    }
+
+    await user.deleteOne();
+    return res.json({
+      success: true,
+      msg: 'Usuario eliminado correctamente.',
+      result: publicUser(user)
     });
+  } catch (error) {
+    return handleError(res, error);
+  }
 });
 
 module.exports = router;

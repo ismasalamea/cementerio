@@ -1,8 +1,8 @@
 # CEMENTERIO DE SAYAUSI 
 
-Sistema de registros usando MongoDB, Express.js, React.js, y Node.js con Create, Read, Update, and Delete operaciones usando Socket.io.
+Guía en español: [README.es.md](README.es.md).
 
-REST API ha sido implementado en el back-end. Semantic UI React es usado en el UI en el front-end.
+Sistema de registros construido con MongoDB, Express.js, React y Node.js. La API REST está en el backend y la interfaz usa Semantic UI React.
 
 ![Node Version](https://img.shields.io/badge/node-v20+-green.svg)
 ![NPM Version](https://img.shields.io/badge/npm-v9+-blue.svg)
@@ -21,55 +21,30 @@ App: [https://cementeriosayausi.herokuapp.com/](https://cementeriosayausi.heroku
 
 ## Instrucciones
 
-Fork, then download or clone the repo.
+Clone the repository.
 ```bash
-git clone https://github.com/<your-user-name>/mern-crud.git
+git clone https://github.com/ismasalamea/cementerio_sayausi.git
+cd cementerio_sayausi
 ```
 
-The *config* folder contains a file named *db.js*. Before running locally, change the value of `db` as seen in the code below. *Make sure MongoDB service is running.*
-```js
-module.exports = {
-  db: 'mongodb://localhost/mern-crud'
-};
-```
-
-## Back-end
-Install the dependencies via the terminal.
+Install dependencies in the backend and frontend folders. Make sure MongoDB is running and configure the `DB` connection string in `.env` if needed (`.env.example` is provided).
 ```bash
 npm install
+npm --prefix react-src install
 ```
 
-Run the *main server*.
+Start both the API and frontend from the repository root with one command:
 ```bash
-CORS=1 node server
+npm run dev
 ```
-View [http://localhost:3000](http://localhost:3000) on the browser.
+Frontend: [http://localhost:4200](http://localhost:4200). API: [http://localhost:3000](http://localhost:3000).
 
-## Front-end
-If you want to modify the front-end, go to *react-src* folder via the terminal.
-
+To make a production build, run this from the repository root:
 ```bash
-cd react-src
+npm --prefix react-src run build
 ```
 
-Install the dependencies required by React.
-```bash
-npm install
-```
-
-Run the *development server* for React.
-```bash
-REACT_APP_API_URL=http://localhost:3000 npm start
-```
-
-View [http://localhost:4200](http://localhost:4200) on the browser.
-
-To make a production build, simply run on *react-src* folder via the terminal.
-```bash
-npm run build
-```
-
-It re-creates a folder named *public* on the root directory. This is where the production-ready front-end of the web application resides.
+The build is written to the root `public` folder.
 
 ## Docker
 ```bash

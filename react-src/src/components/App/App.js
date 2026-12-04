@@ -1,18 +1,15 @@
 import { Component } from 'react';
-import { Container } from 'semantic-ui-react';
+import { Button, Container } from 'semantic-ui-react';
 import axios from 'axios';
 import './App.css';
 import Framework from '../CustomTable/Framework';
+import UsersManager from '../UsersManager/UsersManager';
 
 class App extends Component {
-  constructor(
-
-  ) {
-    super();
-    //  this.server = process.env.REACT_APP_API_URL || 'https://cementeriosayausi.herokuapp.com';
-    //this.server = 'https://cementeriosayausi.herokuapp.com';
-    this.server = 'http://localhost:3000';
-    this.state = { clientes: []}
+  constructor(props) {
+    super(props);
+    this.server = process.env.REACT_APP_API_URL || 'http://localhost:3000';
+    this.state = { clientes: [], activeView: 'clientes' }
     this.fetchClientes = this.fetchClientes.bind(this);
     this.handleClienteAdded = this.handleClienteAdded.bind(this);
     this.handleClienteUpdated = this.handleClienteUpdated.bind(this);
@@ -78,18 +75,37 @@ class App extends Component {
         <div className='App'>
           <p className='App-intro'>Cementerio - GAD de la Parroquia Sayausi 
           </p>
-          <div className='App-subintro' >Usuario: {this.props.name} - <button href=" " onClick={this.handleLogout}>Salir</button></div> 
+          <div className='App-subintro'>
+            Usuario: {this.props.user.nombre} {this.props.user.apellido}
+            {' - '}
+            <Button size="small" onClick={() => this.setState({ activeView: 'clientes' })}>
+              Clientes
+            </Button>
+            {this.props.user.rol === 'admin' && (
+              <Button size="small" onClick={() => this.setState({ activeView: 'usuarios' })}>
+                Usuarios
+              </Button>
+            )}
+            <Button size="small" onClick={this.handleLogout}>Salir</Button>
+          </div>
           
         </div>
         <Container>
-          <Framework
-            data={this.state.clientes}
-            onClienteAdded={this.handleClienteAdded}
-            onClienteUpdated={this.handleClienteUpdated}
-            onClienteDeleted={this.handleClienteDeleted}
-            server={this.server}
-          />
-  </Container>
+          {this.state.activeView === 'usuarios' && this.props.user.rol === 'admin' ? (
+            <UsersManager
+              token={this.props.token}
+              currentUser={this.props.user}
+            />
+          ) : (
+            <Framework
+              data={this.state.clientes}
+              onClienteAdded={this.handleClienteAdded}
+              onClienteUpdated={this.handleClienteUpdated}
+              onClienteDeleted={this.handleClienteDeleted}
+              server={this.server}
+            />
+          )}
+        </Container>
         <br />
       </div>
 

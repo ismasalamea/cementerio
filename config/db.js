@@ -1,9 +1,5 @@
-// Set the connection string based from the config vars of the production server
-// To run locally use 'mongodb://localhost/mern-crud' instead of process.env.DB
+require('dotenv').config();
 
 module.exports = {
-  //db: 'mongodb+srv://userdb:userdb@clustercementerio.vpk9z.mongodb.net/userdb'
-  db: 'mongodb+srv://userdb:userdb@clustercementerio.vpk9z.mongodb.net/userdb',
-  //react_app_url: "http://localhost:4200"
-  //react_app_url: "https://cementeriosayausi.herokuapp.com"
+  db: process.env.DB || 'mongodb://127.0.0.1:27017/mern-crud'
 };
