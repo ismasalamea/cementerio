@@ -11,7 +11,6 @@ import {
   Table
 } from 'semantic-ui-react';
 import ExcelExport from '../DownloadXLS/ExcelExport';
-import ModalPagos from '../ModalPagos/ModalPagos';
 import ModalTotal from '../ModalTotal/ModalTotal';
 import ShowCertificado from '../ShowPDF/ShowCertificado';
 import uploadToCloudinary from '../../utils/uploadToCloudinary';
@@ -76,14 +75,16 @@ const entityConfig = {
       { name: 'nombre', label: 'Nombres y apellidos', required: true },
       { name: 'direccion', label: 'Dirección', required: true },
       { name: 'correo', label: 'Correo', type: 'email', required: true },
-      { name: 'telefono', label: 'Teléfono', required: true }
+      { name: 'telefono', label: 'Teléfono', required: true },
+      { name: 'bovedas', label: 'Bóvedas asignadas', type: 'select', multiple: true, required: true }
     ],
     columns: [
       { key: 'cedula', label: 'Cédula' },
       { key: 'nombre', label: 'Responsable' },
       { key: 'correo', label: 'Correo' },
       { key: 'telefono', label: 'Teléfono' },
-      { key: 'direccion', label: 'Dirección' }
+      { key: 'direccion', label: 'Dirección' },
+      { key: 'bovedas', label: 'Bóvedas asignadas' }
     ]
   },
   difuntos: {
@@ -114,7 +115,7 @@ const initialForm = (view) => {
     return { boveda: '', tipo: 'Propia', forma: 'Boveda', valor: 0, estado: true, observacion: '' };
   }
   if (view === 'responsables') {
-    return { cedula: '', nombre: '', direccion: '', correo: '', telefono: '' };
+    return { cedula: '', nombre: '', direccion: '', correo: '', telefono: '', bovedas: [] };
   }
   return {
     nombre: '',
@@ -172,6 +173,19 @@ function CemeteryManager({ server, view }) {
   }, [loadRecords]);
 
   const fields = useMemo(() => {
+    if (view === 'responsables') {
+      return config.fields.map((field) => {
+        if (field.name !== 'bovedas') return field;
+        return {
+          ...field,
+          options: records.bovedas.map((item) => ({
+            key: item._id,
+            text: `${item.boveda} · ${item.forma === 'Boveda' ? 'Bóveda' : item.forma}`,
+            value: item._id
+          }))
+        };
+      });
+    }
     if (view !== 'difuntos') return config.fields;
     return config.fields.map((field) => {
       if (field.name === 'bovedaId') {
@@ -228,7 +242,12 @@ function CemeteryManager({ server, view }) {
       ...record,
       fecha: record.fecha ? record.fecha.slice(0, 10) : '',
       bovedaId: record.bovedaId?._id || record.bovedaId || '',
-      responsableId: record.responsableId?._id || record.responsableId || ''
+      responsableId: record.responsableId?._id || record.responsableId || '',
+      ...(view === 'responsables' && {
+        bovedas: Array.isArray(record.bovedas)
+          ? record.bovedas.map((boveda) => boveda?._id || boveda)
+          : []
+      })
     });
     setFormError('');
     setModalOpen(true);
@@ -303,7 +322,8 @@ function CemeteryManager({ server, view }) {
           placeholder="Selecciona una opción"
           value={form[field.name]}
           onChange={handleChange}
-          required={field.required}
+          required={field.required && (!editingId || field.name !== 'bovedas')}
+          multiple={field.multiple}
           search
         />
       );
@@ -340,6 +360,9 @@ function CemeteryManager({ server, view }) {
     if (key === 'difunto') return `${record.nombre} ${record.apellido}`;
     if (key === 'bovedaId') return record.bovedaId?.boveda || '';
     if (key === 'responsableId') return record.responsableId?.nombre || '';
+    if (key === 'bovedas') {
+      return record.bovedas?.map((boveda) => boveda.boveda).filter(Boolean).join(', ') || '—';
+    }
     if (key === 'fecha') return record.fecha ? record.fecha.slice(0, 10) : '';
     if (key === 'valor') {
       return `$${Number(record.valor || 0).toLocaleString('es-EC', {
@@ -446,20 +469,6 @@ function CemeteryManager({ server, view }) {
                     ))}
                     <Table.Cell>
                       <div className="entity-row-actions">
-                        {view === 'bovedas' && (
-                          <ModalPagos
-                            headerTitle="Detalle de pagos"
-                            buttonTriggerTitle=""
-                            buttonSubmitTitle="Guardar"
-                            buttonColor="green"
-                            valores={record}
-                            server={server}
-                            iconName="dollar"
-                            buttonSize="mini"
-                            labels={['numero_fac', 'fechapag', 'fechasig', 'valorpag', 'tipo']}
-                            headers={['N.º factura', 'Fecha de pago', 'Próximo pago', 'Valor', 'Tipo', 'Acción']}
-                          />
-                        )}
                         {view === 'difuntos' && (
                           <ShowCertificado
                             valores={record}
@@ -506,6 +515,9 @@ function CemeteryManager({ server, view }) {
           {view === 'difuntos' && (!records.bovedas.length || !records.responsables.length) && (
             <Message warning content="Crea primero una bóveda y un responsable para registrar un difunto." />
           )}
+          {view === 'responsables' && !records.bovedas.length && !editingId && (
+            <Message warning content="Crea primero una bóveda para poder asignarla al responsable." />
+          )}
           <Form id="cemetery-entity-form" onSubmit={handleSave}>
             <div className="entity-form-grid">
               {fields.map(renderField)}
@@ -549,6 +561,8 @@ function CemeteryManager({ server, view }) {
             loading={saving}
             disabled={saving || uploading || (
               view === 'difuntos' && (!records.bovedas.length || !records.responsables.length)
+            ) || (
+              view === 'responsables' && !records.bovedas.length && !editingId
             )}
           />
         </Modal.Actions>

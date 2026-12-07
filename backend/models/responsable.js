@@ -26,6 +26,13 @@ const ResponsableSchema = new mongoose.Schema({
     type: String,
     required: [true, 'El teléfono es requerido.'],
     trim: true
+  },
+  bovedas: {
+    type: [{
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Boveda'
+    }],
+    default: []
   }
 });
 

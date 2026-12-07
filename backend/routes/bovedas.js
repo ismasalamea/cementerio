@@ -2,6 +2,7 @@ const express = require('express');
 const Boveda = require('../models/boveda');
 const Difunto = require('../models/difunto');
 const Pago = require('../models/pago');
+const Responsable = require('../models/responsable');
 const { handleRouteError, validateObjectId } = require('../utils/routeErrors');
 
 const router = express.Router();
@@ -75,15 +76,16 @@ router.delete('/:id', async (req, res) => {
       return res.status(404).json({ success: false, msg: 'Bóveda no encontrada.' });
     }
 
-    const [hasDifuntos, hasPagos] = await Promise.all([
+    const [hasDifuntos, hasPagos, hasResponsables] = await Promise.all([
       Difunto.exists({ bovedaId: boveda._id }),
-      Pago.exists({ codboveda: boveda._id.toString() })
+      Pago.exists({ codboveda: boveda._id.toString() }),
+      Responsable.exists({ bovedas: boveda._id })
     ]);
 
-    if (hasDifuntos || hasPagos) {
+    if (hasDifuntos || hasPagos || hasResponsables) {
       return res.status(409).json({
         success: false,
-        msg: 'No se puede eliminar una bóveda que tiene difuntos o pagos registrados.'
+        msg: 'No se puede eliminar una bóveda que tiene difuntos, pagos o está asignada a un responsable.'
       });
     }
 
